@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>데이터셋 인덱스 — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="datasets" data-lang="ko" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>데이터셋 인덱스</h1>
+    <p class="sub">다섯 소스의 전체 카탈로그 데이터셋. 소스·계층 레벨·비용 티어로 필터링하거나
+      키워드로 검색하세요 (예: "지갑", "펀딩", "스테이블코인", "크로스보더", "수익").</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="filters">
+      <div>
+        <label for="f-search">검색</label>
+        <input type="text" id="f-search" placeholder="예: 지갑, 스테이블코인, OHLCV…" oninput="renderCatalog()">
+      </div>
+      <div>
+        <label for="f-source">소스</label>
+        <select id="f-source" onchange="renderCatalog()">
+          <option value="">전체 소스</option>
+          <option value="coindesk">CoinDesk Data</option>
+          <option value="coingecko">CoinGecko</option>
+          <option value="tokenterminal">Token Terminal</option>
+          <option value="allium">Allium</option>
+          <option value="chainalysis">Chainalysis</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-level">계층 레벨</label>
+        <select id="f-level" onchange="renderCatalog()">
+          <option value="">전체 레벨</option>
+          <option value="1">L1 · 블록체인</option>
+          <option value="2">L2 · 프로토콜</option>
+          <option value="3">L3 · 자산</option>
+          <option value="4">L4 · 시장</option>
+          <option value="5">L5 · 애플리케이션</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-cost">비용 티어</label>
+        <select id="f-cost" onchange="renderCatalog()">
+          <option value="">전체</option>
+          <option value="free">무료</option>
+          <option value="freemium">프리미엄(무료+유료)</option>
+          <option value="paid">유료</option>
+          <option value="enterprise">엔터프라이즈</option>
+        </select>
+      </div>
+      <div class="count" id="ds-count"></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>데이터셋</th><th>소스</th><th>레벨</th><th>커버리지</th><th>접근 방법</th><th>갱신 주기</th><th>비용</th>
+          </tr>
+        </thead>
+        <tbody id="ds-body"></tbody>
+      </table>
+    </div>
+    <p style="font-size:0.82rem; color:var(--ink-faint); margin-top:10px">사실관계는 2026-08-13 공급사 문서 기준 검증. Chainalysis 항목은 🔒 제한됨.
+      비용 티어: 프리미엄 = 사용 가능한 무료 티어 + 유료 업그레이드; 엔터프라이즈 = 영업 협의 계약.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="index.html">홈</a></div>
+</footer>
+
+<script src="../assets/catalog.ko.js"></script>
+<script>renderCatalog();</script>
+
+</body>
+</html>

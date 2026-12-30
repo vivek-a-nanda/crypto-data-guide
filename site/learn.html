@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Centre — Crypto Data Catalog</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<script src="assets/nav.js" data-active="learn" data-lang="en" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Learning centre</h1>
+    <p class="sub">Crypto fundamentals for financial analysts, organized along the same five levels as the
+      <a href="index.html" style="color:#cfe3ff">catalog hierarchy</a> — from how a blockchain settles a transaction
+      to how stablecoins became a payment rail.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== Chapters ===== -->
+  <section class="card" id="fundamentals">
+    <div class="kicker">Fundamentals</div>
+    <h2>The five levels, explained</h2>
+
+    <h3><span class="badge b-level">L1</span> Blockchain &amp; consensus — the settlement foundation</h3>
+    <p class="lede">Blockchains are append-only distributed ledgers where transactions are grouped into <strong>blocks</strong>
+      and validated under a <strong>consensus mechanism</strong>: Proof-of-Work (Bitcoin — miners, ~10-minute blocks) or
+      Proof-of-Stake (Ethereum, Solana — validators who lock up capital, ~12-second blocks on Ethereum). Every transaction
+      pays a fee ("<strong>gas</strong>" on Ethereum) for scarce blockspace, so fee levels directly gauge network demand.
+      Everything is public: any wallet address's complete transaction history can be retrieved — see the
+      <a href="faq.html">FAQ</a>. <em>Data here:</em> raw blocks &amp; transactions, gas prices, validator/staking stats,
+      active addresses → <a href="sources/allium.html">Allium</a> raw tables, <a href="sources/coindesk.html">CoinDesk</a> on-chain metrics.</p>
+
+    <h3><span class="badge b-level">L2</span> Protocols &amp; smart contracts — programmable finance</h3>
+    <p class="lede">Programmable chains run <strong>smart contracts</strong>: self-executing code that defines tokens
+      (the ERC-20 standard) and financial protocols. <strong>DeFi</strong> implements lending (Aave), trading
+      (<strong>DEXs</strong> like Uniswap), and derivatives without intermediaries; <strong>bridges</strong> move assets
+      between chains. Protocol health is read like a business: fees earned, revenue retained, <strong>TVL</strong>
+      (total value locked ≈ AUM). <em>Data here:</em> decoded contract events, TVL, DEX swaps &amp; liquidity, protocol
+      fees/revenue → <a href="sources/tokenterminal.html">Token Terminal</a> fundamentals,
+      <a href="sources/allium.html">Allium</a> decoded/DEX tables, <a href="sources/coingecko.html">CoinGecko</a> onchain DEX.</p>
+
+    <h3><span class="badge b-level">L3</span> Assets &amp; tokens — the instruments</h3>
+    <p class="lede">A <strong>coin</strong> is a blockchain's native asset (BTC, ETH, SOL); a <strong>token</strong> is
+      issued via smart contract on an existing chain (UNI, USDC). Key classes: <strong>stablecoins</strong> (fiat-pegged —
+      USDT, USDC), <strong>wrapped assets</strong> (WBTC = Bitcoin represented on Ethereum), governance/utility tokens,
+      and <strong>NFTs</strong>. The core diligence question: what does the token <em>claim</em> to represent, and who
+      backs that claim? <em>Data here:</em> supplies, market cap &amp; FDV, stablecoin issuance/peg, holder distributions →
+      <a href="sources/coingecko.html">CoinGecko</a> snapshots, <a href="sources/allium.html">Allium</a> balances/transfers.</p>
+
+    <h3><span class="badge b-level">L4</span> Markets &amp; trading — price discovery</h3>
+    <p class="lede">Assets trade on <strong>CEXs</strong> (Coinbase, Binance — custodial order books) and
+      <strong>DEXs</strong> (mostly <strong>AMMs</strong> pricing against liquidity pools). Markets span spot and
+      derivatives — perpetual futures dominate crypto volume — with reference pricing via <strong>indices</strong>
+      (XBX, CD20). Fragmentation across hundreds of venues makes consolidated pricing and volume quality a real
+      analytical challenge. <em>Data here:</em> OHLCV, tick trades, order-book depth, funding rates, open interest,
+      index values → <a href="sources/coindesk.html">CoinDesk Data</a> (primary),
+      <a href="sources/coingecko.html">CoinGecko</a> aggregates, <a href="sources/allium.html">Allium</a> DEX trades.</p>
+
+    <h3><span class="badge b-level">L5</span> Applications &amp; institutions — crypto meets TradFi</h3>
+    <p class="lede">Crypto rails now connect to traditional finance: <strong>stablecoin payments</strong> (Visa settlement,
+      Stripe payouts, cross-border B2B), <strong>spot BTC/ETH ETFs</strong> (US-approved 2024), and <strong>tokenized
+      real-world assets</strong> — Treasuries and money-market funds issued onchain by BlackRock, Franklin Templeton,
+      JPMorgan. This is where regulation (GENIUS Act, MiCA) and institutional adoption metrics matter most.
+      <em>Data here:</em> ETF flows &amp; index benchmarks, stablecoin settlement volumes, tokenized-fund AUM →
+      <a href="sources/allium.html">Allium</a> stablecoin metrics, <a href="sources/coindesk.html">CoinDesk</a> indices.</p>
+  </section>
+
+
+
+  <!-- ===== Reading a real dataset ===== -->
+  <section class="card" id="reading">
+    <div class="kicker">Restricted</div>
+    <h2>From a table of numbers to a defensible sentence</h2>
+    <div class="note restricted"><strong>🔒 Restricted content.</strong> This part is left out of the public edition because it relies on licensed or confidential material.</div>
+  </section>
+
+  <!-- ===== Trends ===== -->
+  <section class="card" id="trends">
+    <div class="kicker">Latest trends · mid-2026</div>
+    <h2>From blockchain to stablecoin: the application story</h2>
+    <p class="lede">Figures are approximate, dated, and drawn from public trackers (DefiLlama, L2Beat, rwa.xyz,
+      The Block) and press releases — refresh before citing in client work.</p>
+
+    <h3>1 · Stablecoins became a regulated payment rail</h3>
+    <ul class="tight">
+      <li>Total stablecoin market cap ~$290–320B (crossed $300B in Nov 2025); USDT ~$180B and USDC ~$75B hold ~89% share.</li>
+      <li><strong>GENIUS Act</strong> signed July 18, 2025 — first US federal stablecoin framework: 100% liquid-asset reserves, regulated issuers, OCC/Treasury rulemaking through 2026.</li>
+      <li>Visa: USDC settlement live, ~$7B annualized run-rate across 9 blockchains and 130+ card programs (Apr 2026). Stripe (post-Bridge acquisition): ~$400B annualized stablecoin volume, ~60% B2B.</li>
+      <li>Visa's public dashboard (powered by <a href="sources/allium.html">Allium</a>): $1.79T <em>adjusted</em> volume in June 2026 after filtering bot/wash activity.</li>
+      <li><strong>The open question is geography.</strong> Stablecoins are increasingly used for cross-border payments, but a blockchain records no country — so "how much moved from the US to Nigeria" cannot be read off the chain; it has to be estimated. Treat every geographic crypto figure you read — including in the press — as an estimate, not a measurement.</li>
+    </ul>
+
+    <h3>2 · Spot ETFs brought crypto into brokerage accounts</h3>
+    <ul class="tight">
+      <li>US spot Bitcoin ETFs (Jan 2024) peaked near ~$158B total net assets in 2026; BlackRock's IBIT ~$80B — the fastest ETF ever to that level.</li>
+      <li>Spot Ethereum ETFs (Jul 2024) followed; <strong>staking ETFs</strong> arrived Mar 2026, passing ~82% of staking rewards to shareholders.</li>
+      <li>ETF NAVs settle against regulated reference rates — the <a href="sources/coindesk.html">CoinDesk</a> index family's home turf.</li>
+    </ul>
+
+    <h3>3 · Real-world assets are moving onchain</h3>
+    <ul class="tight">
+      <li>Tokenized RWAs (ex-stablecoins) ~$26–32B, up ~4x year-over-year; tokenized US Treasuries are the largest category.</li>
+      <li>BlackRock's BUIDL tokenized money-market fund ~$2.5B; JPMorgan, Franklin Templeton, Goldman, and BNY all active.</li>
+    </ul>
+
+    <h3>4 · Scaling consolidated; DeFi matured</h3>
+    <ul class="tight">
+      <li>~70+ Ethereum L2s with ~$45–48B combined TVL; Arbitrum + Base + Optimism handle ~90% of L2 transaction volume.</li>
+      <li>DeFi TVL ~$70–72B (Jun 2026), down from ~$115B in January on softer prices and security incidents (~$942M stolen in H1 2026) — protocol fundamentals (<a href="sources/tokenterminal.html">Token Terminal</a>) increasingly separate winners from the rest.</li>
+    </ul>
+  </section>
+
+  <!-- ===== Glossary pointer ===== -->
+  <section class="card" id="glossary">
+    <div class="kicker">Glossary</div>
+    <h2>Unfamiliar terms?</h2>
+    <p class="lede">Every term used across this catalog — market-data jargon (OHLCV, tick, order book), index and
+      regulatory names (XBX, CD20, FCA, NAV), crypto concepts (gas, TVL, UTXO), and delivery tech (REST, WebSocket,
+      SQL) — is defined in analyst language on the dedicated <a href="glossary.html"><strong>Glossary page</strong></a>,
+      with a search box to find terms quickly.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="index.html">Home</a> · figures approximate, retrieved 2026-08-13 — refresh from DefiLlama / L2Beat / rwa.xyz / The Block before citing.</div>
+</footer>
+
+</body>
+</html>

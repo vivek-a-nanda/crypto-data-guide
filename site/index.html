@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Data Catalog — Home</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<script src="assets/nav.js" data-active="home" data-lang="en" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Where does crypto data come from?</h1>
+    <p class="sub">Crypto market data is generated in layers — from raw blocks at the bottom to institutional
+      applications at the top. This catalog covers five sources, each specializing in particular layers.
+      Click a badge to open that source's catalog entry, or browse the <a href="datasets.html" style="color:#cfe3ff">dataset index</a>.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card" id="hierarchy">
+    <div class="kicker">The market hierarchy</div>
+    <h2>From block to coin trade</h2>
+
+    <div class="legend">
+      <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a>
+      <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+      <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+      <a class="badge b-allium" href="sources/allium.html">Allium</a>
+      <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a>
+      <span class="lg-note">— badges on each layer show which source covers it (primary first)</span>
+    </div>
+
+    <p class="flow-caption">▲ value &amp; abstraction increase upward — data flows up from settlement to application</p>
+    <div class="stack">
+
+      <div class="layer">
+        <div class="lvl">5</div>
+        <div>
+          <h4>Application &amp; institutional layer</h4>
+          <div class="desc">Crypto meets traditional finance: stablecoin payments (Visa, Stripe), spot BTC/ETH ETFs, tokenized real-world assets, regulation (GENIUS Act, MiCA) — and where value moves <em>between countries</em>.</div>
+          <div class="data-kinds">Data: stablecoin settlement volumes · cross-border flows by country pair · ETF benchmarks &amp; index values · adjusted-volume analytics · protocol revenue for valuation</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+          <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a>
+          <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>
+          <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="layer">
+        <div class="lvl">4</div>
+        <div>
+          <h4>Market &amp; trading layer — "coin trade"</h4>
+          <div class="desc">Where price discovery happens: CEX order books, DEX AMM pools, spot and derivatives markets, reference indices, market caps.</div>
+          <div class="data-kinds">Data: OHLCV candles · tick trades · order-book depth · funding rates &amp; open interest · index values (XBX, CD20) · aggregated prices</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>
+          <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="layer">
+        <div class="lvl">3</div>
+        <div>
+          <h4>Asset &amp; token layer</h4>
+          <div class="desc">The instruments themselves: native coins (BTC, ETH), ERC-20 tokens, stablecoins (USDT, USDC), wrapped assets, NFTs — and their supply economics.</div>
+          <div class="data-kinds">Data: circulating/max supply · market cap &amp; FDV · stablecoin issuance &amp; peg · holder distributions · token metadata</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+          <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+          <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="layer">
+        <div class="lvl">2</div>
+        <div>
+          <h4>Protocol &amp; smart-contract layer</h4>
+          <div class="desc">Programmable finance: DeFi protocols (Uniswap, Aave), token standards, bridges. Health is read through fees, revenue, and TVL — like a company income statement.</div>
+          <div class="data-kinds">Data: protocol fees &amp; revenue · TVL · decoded contract events · DEX swaps &amp; liquidity · active users · developer activity</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+          <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="layer">
+        <div class="lvl">1</div>
+        <div>
+          <h4>Blockchain &amp; consensus layer — "block"</h4>
+          <div class="desc">The settlement foundation: blocks, transactions, gas fees, validators/miners. Every higher-level dataset is ultimately derived from what happens here — including the full transaction history of any wallet address.</div>
+          <div class="data-kinds">Data: raw blocks &amp; transactions · logs &amp; traces · gas prices · validator/staking stats · active addresses · wallet balances</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+          <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>
+          <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>Start from your question</h3>
+    <ul class="tight">
+      <li><strong>Need a defensible price or index for valuation/NAV?</strong> → Level 4, <a href="sources/coindesk.html">CoinDesk Data</a> (FCA-regulated XBX, CD20, CADLI).</li>
+      <li><strong>Screening the market or pulling broad price history?</strong> → Level 3–4, <a href="sources/coingecko.html">CoinGecko</a> (17k+ assets, daily history to 2013).</li>
+      <li><strong>Valuing a protocol like an equity (P/S, revenue, earnings)?</strong> → Level 2, <a href="sources/tokenterminal.html">Token Terminal</a>.</li>
+      <li><strong>Tracing wallet transactions or stablecoin flows?</strong> → Level 1–2 &amp; 5, <a href="sources/allium.html">Allium</a> (SQL over raw/decoded/enriched onchain data).</li>
+      <li><strong>Asking where value moved — which country, which corridor?</strong> → Level 5, <a href="sources/chainalysis.html">Chainalysis</a> (🔒).</li>
+      <li><strong>Doing a whole piece of work, not just finding a table?</strong> → the <a href="#usecases">use cases</a> (🔒 restricted in this edition).</li>
+      <li><strong>More questions like these?</strong> → the <a href="faq.html">Analyst FAQ</a>.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="assignment">
+    <div class="kicker">Restricted</div>
+    <h2>Why each source sits where it does</h2>
+    <div class="note restricted"><strong>🔒 Restricted content.</strong> This part is left out of the public edition because it relies on licensed or confidential material.</div>
+  </section>
+
+  <section class="card" id="level-guide">
+    <div class="kicker">Level guide</div>
+    <h2>Inside each level: what it is, why it matters, what the data looks like</h2>
+    <p class="lede">Each level below follows the same pattern: a plain-language definition, why an analyst should care,
+      and a <strong>synthetic example</strong> of the actual data shape you would get from the assigned sources
+      (values are made up; column names are real). Unfamiliar terms are in the <a href="glossary.html">glossary</a>.</p>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">Level 1</span> Blockchain &amp; consensus — "block"</h3>
+      <p><span class="lbl">Definition.</span> The base ledger itself: computers around the world agree (via a
+        consensus mechanism) on an ordered list of transactions, packed into blocks every few seconds or minutes.
+        Every transfer of value is one row in this ledger, forever public.</p>
+      <p><span class="lbl">Why it matters.</span> This is the ground truth every other dataset is computed from.
+        If you need to verify a flow of funds, audit a wallet, or count real network activity, you come here —
+        nothing at this level is an estimate.</p>
+      <p><span class="lbl">Example data</span> — one row per transaction, shaped like Allium's
+        <code class="inline">ethereum.raw.transactions</code> table:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>block_number</th><th>block_timestamp</th><th>hash</th><th>from_address</th><th>to_address</th><th>value_eth</th><th>gas_used</th><th>gas_price_gwei</th></tr></thead>
+          <tbody>
+            <tr><td>23145601</td><td>2026-08-12 09:14:35</td><td>0x7f3a…9c21</td><td>0x28c6…1d60</td><td>0xa0b8…eb48</td><td>12.500</td><td>21000</td><td>4.2</td></tr>
+            <tr><td>23145601</td><td>2026-08-12 09:14:35</td><td>0x91be…04d7</td><td>0x51a2…77f0</td><td>0x3fc9…12aa</td><td>0.000</td><td>184230</td><td>4.5</td></tr>
+            <tr><td>23145602</td><td>2026-08-12 09:14:47</td><td>0xc25d…8e13</td><td>0x8ba1…c301</td><td>0x28c6…1d60</td><td>3.075</td><td>21000</td><td>3.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">Reading it: row 1 sends 12.5 ETH between two wallets; row 2 sends 0 ETH but burns a lot of
+        gas — that's a smart-contract call (a token swap, for instance), whose details appear at Level 2.</p>
+      <p class="src-line">Sources: <a class="badge b-allium" href="sources/allium.html">Allium</a>
+        <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a> (BTC/ETH network metrics only)
+        <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a> (🔒)</p>
+    </div>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">Level 2</span> Protocol &amp; smart contract</h3>
+      <p><span class="lbl">Definition.</span> Programs ("smart contracts") deployed on the chain that implement
+        financial services — exchanges, lending desks, token issuance — without a company operating the order flow.
+        Their activity is emitted as machine-readable events inside Level 1 transactions.</p>
+      <p><span class="lbl">Why it matters.</span> Protocols earn fees and hold deposits, so they can be analyzed like
+        businesses: revenue, costs, customers. This level turns "the blockchain did something" into "Uniswap earned
+        $1.5M in fees yesterday".</p>
+      <p><span class="lbl">Example data</span> — one row per protocol per day, shaped like Token Terminal's
+        standardized metrics:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>date</th><th>project</th><th>chain</th><th>fees_usd</th><th>revenue_usd</th><th>tvl_usd</th><th>daily_active_users</th></tr></thead>
+          <tbody>
+            <tr><td>2026-08-12</td><td>uniswap</td><td>ethereum</td><td>1,512,000</td><td>453,600</td><td>4,120,000,000</td><td>61,240</td></tr>
+            <tr><td>2026-08-12</td><td>aave</td><td>ethereum</td><td>842,000</td><td>126,300</td><td>11,830,000,000</td><td>9,410</td></tr>
+            <tr><td>2026-08-12</td><td>uniswap</td><td>base</td><td>228,000</td><td>68,400</td><td>391,000,000</td><td>44,020</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">Reading it: "fees" is what users paid; "revenue" is the slice the protocol keeps
+        (the rest goes to liquidity providers); TVL is deposits under management — like AUM.</p>
+      <p class="src-line">Sources: <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+        <a class="badge b-allium" href="sources/allium.html">Allium</a> (decoded events)
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> (DEX pools)</p>
+    </div>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">Level 3</span> Asset &amp; token</h3>
+      <p><span class="lbl">Definition.</span> The instruments themselves: coins native to a chain (BTC, ETH),
+        tokens issued on top of one (USDC, UNI), and their supply mechanics — how many units exist, can exist,
+        and are actually circulating.</p>
+      <p><span class="lbl">Why it matters.</span> Supply is the denominator of every valuation. Market cap, dilution
+        risk from future unlocks (FDV vs market cap), and whether a stablecoin is actually holding its $1.00 peg all
+        live at this level.</p>
+      <p><span class="lbl">Example data</span> — one row per asset, shaped like CoinGecko's
+        <code class="inline">/coins/markets</code> response:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>asset</th><th>price_usd</th><th>market_cap_usd</th><th>circulating_supply</th><th>max_supply</th><th>fdv_usd</th><th>chg_24h</th></tr></thead>
+          <tbody>
+            <tr><td>bitcoin (BTC)</td><td>77,671</td><td>1,555,886,872,303</td><td>20,030,493</td><td>21,000,000</td><td>1,631,064,161,908</td><td>-0.95%</td></tr>
+            <tr><td>ethereum (ETH)</td><td>2,954.12</td><td>355,803,459,274</td><td>120,426,315</td><td>—</td><td>—</td><td>-1.24%</td></tr>
+            <tr><td>usd-coin (USDC)</td><td>0.9998</td><td>74,918,204,551</td><td>74,933,190,113</td><td>—</td><td>—</td><td>+0.01%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">Reading it: BTC's max supply is capped (scarcity thesis); ETH has no cap; USDC's price
+        pinned at ~$1.00 is the stablecoin peg doing its job — a deviation here is a risk event.</p>
+      <p class="src-line">Sources: <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+        <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+        <a class="badge b-allium" href="sources/allium.html">Allium</a> (balances, holders)
+        <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a> (🔒)</p>
+    </div>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">Level 4</span> Market &amp; trading — "coin trade"</h3>
+      <p><span class="lbl">Definition.</span> Where the assets change hands: hundreds of exchanges running order books
+        (centralized) or automated pools (decentralized), plus derivatives on top. Because trading is fragmented,
+        reference <em>indices</em> average many venues into one citable price.</p>
+      <p><span class="lbl">Why it matters.</span> This is the level of price discovery — everything an analyst needs
+        for performance, risk, and backtesting: candles, individual trades, order-book depth, futures positioning.</p>
+      <p><span class="lbl">Example data</span> — daily OHLCV candles of a Bitcoin index (each row summarizes one day
+        of trading: Open, High, Low, Close prices + Volume), shaped like CoinDesk's XBX series:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>date</th><th>open_usd</th><th>high_usd</th><th>low_usd</th><th>close_usd</th><th>volume_btc</th></tr></thead>
+          <tbody>
+            <tr><td>2026-08-12</td><td>78,410</td><td>79,105</td><td>76,982</td><td>77,671</td><td>24,318</td></tr>
+            <tr><td>2026-08-11</td><td>77,850</td><td>78,940</td><td>77,214</td><td>78,410</td><td>19,552</td></tr>
+            <tr><td>2026-08-10</td><td>79,120</td><td>79,377</td><td>77,205</td><td>77,850</td><td>21,077</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">Reading it: one row = one day compressed into four prices and a volume — the standard
+        input for charts and backtests. The same level also offers each individual trade ("tick") and the standing
+        buy/sell orders ("order book") for microstructure work.</p>
+      <p class="src-line">Sources: <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+        <a class="badge b-allium" href="sources/allium.html">Allium</a> (onchain DEX trades)</p>
+    </div>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">Level 5</span> Application &amp; institutional</h3>
+      <p><span class="lbl">Definition.</span> Where crypto rails serve mainstream finance: stablecoins used for
+        payments and settlement, ETFs wrapping crypto for brokerage accounts, and traditional assets (Treasuries,
+        funds) issued as tokens.</p>
+      <p><span class="lbl">Why it matters.</span> This is the adoption evidence — the level where regulators,
+        corporates, and allocation decisions live. The analytical challenge is separating genuine economic activity
+        from bot noise, which is why "adjusted" metrics exist.</p>
+      <p><span class="lbl">Example data</span> — monthly stablecoin settlement, raw vs bot-filtered, shaped like the
+        Visa/Allium adjusted-volume dashboard:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>month</th><th>stablecoin</th><th>raw_volume_usd</th><th>adjusted_volume_usd</th><th>adjusted_share</th></tr></thead>
+          <tbody>
+            <tr><td>2026-06</td><td>USDC</td><td>9,870,000,000,000</td><td>1,205,000,000,000</td><td>67%</td></tr>
+            <tr><td>2026-06</td><td>USDT</td><td>6,240,000,000,000</td><td>576,000,000,000</td><td>32%</td></tr>
+            <tr><td>2026-06</td><td>other</td><td>410,000,000,000</td><td>14,000,000,000</td><td>1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">Reading it: raw onchain volume overstates activity by ~8x here — the adjusted column
+        strips bots and wash trading to approximate real payments. Always ask which methodology a headline number uses.</p>
+
+      <div class="note restricted"><strong>🔒 Restricted content.</strong> This part is left out of the public edition because it relies on licensed or confidential material.</div>
+      <p class="src-line">Sources: <a class="badge b-allium" href="sources/allium.html">Allium</a>
+        <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a> (🔒)
+        <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a> (ETF benchmarks)
+        <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">The five sources</div>
+    <h2>Catalog entries</h2>
+    <div class="tile-grid">
+      <a class="tile t-coindesk" href="sources/coindesk.html">
+        <h4>CoinDesk Data</h4>
+        <p>Regulated indices (XBX, CD20, CADLI), tick-level market data to 2010, order books, derivatives, news. Enterprise pricing.</p>
+      </a>
+      <a class="tile t-coingecko" href="sources/coingecko.html">
+        <h4>CoinGecko</h4>
+        <p>Broadest aggregator: ~17k assets, exchanges, derivatives, NFTs, onchain DEX (GeckoTerminal). Free tier available.</p>
+      </a>
+      <a class="tile t-tokenterminal" href="sources/tokenterminal.html">
+        <h4>Token Terminal</h4>
+        <p>Standardized fundamentals — fees, revenue, earnings, P/S — for 1,200+ protocols, like company financial statements. Free web tier.</p>
+      </a>
+      <a class="tile t-allium" href="sources/allium.html">
+        <h4>Allium</h4>
+        <p>Enterprise onchain data: raw → decoded → enriched SQL tables for ~100+ chains, streams, stablecoin analytics, wallet identity.</p>
+      </a>
+      <a class="tile t-chainalysis" href="sources/chainalysis.html">
+        <h4>Chainalysis</h4>
+        <p>🔒 Restricted in this public edition.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="card" id="matrix">
+    <div class="kicker">Quick router</div>
+    <h2>Which source for which data</h2>
+    <p class="lede">● full coverage · ◐ partial · — not covered · 🔒 restricted. For the full searchable list, see the <a href="datasets.html">dataset index</a>.
+      For research questions rather than data types, see the <a href="#research">research router</a> below.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data need</th>
+            <th style="color:var(--coindesk)">CoinDesk Data</th>
+            <th style="color:var(--coingecko)">CoinGecko</th>
+            <th style="color:var(--tokenterminal)">Token Terminal</th>
+            <th style="color:var(--allium)">Allium</th>
+            <th style="color:var(--chainalysis)">Chainalysis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Reference prices / regulated indices</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>Broad market snapshots (17k+ assets)</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">🔒</td></tr>
+          <tr><td>Tick trades / order-book depth</td><td class="dot full">●</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>Derivatives (funding, open interest)</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>Wallet-level transactions &amp; balances</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>Protocol fundamentals (fees, revenue, P/S)</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>TVL &amp; DeFi usage metrics</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>Raw / decoded onchain (blocks, events, SQL)</td><td class="dot part">◐</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>DEX trades &amp; liquidity pools</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>Stablecoin issuance &amp; payment flows</td><td class="dot part">◐</td><td class="dot part">◐</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>Cross-border flows by country or corridor</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">🔒</td></tr>
+          <tr><td>Stablecoin activity by jurisdiction</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">🔒</td></tr>
+          <tr><td>Wallet / entity identity &amp; clustering</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>Illicit / sanctioned-entity exposure</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>Holder concentration &amp; holding duration</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>NFT market data</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>News feed</td><td class="dot full">●</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">🔒</td></tr>
+          <tr><td>Free / low-cost entry point</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="usecases">
+    <div class="kicker">Use cases</div>
+    <h2>Start from the work, not the vendor</h2>
+    <p class="lede">A source page answers "what does this vendor sell". A use case answers "how do I actually do this
+      piece of work" — the definitions, which sources can and cannot help, worked data with charts, and the caveats
+      that belong in your footnote.</p>
+    <div class="uc-grid">
+      <a class="tile t-chainalysis" href="usecases/cross-border-flows.html">
+        <h4>Cross-border flows</h4>
+        <p>🔒 Restricted in this public edition.</p>
+      </a>
+      <a class="tile t-chainalysis" href="usecases/stablecoin-composition.html">
+        <h4>Stablecoin market composition</h4>
+        <p>🔒 Restricted in this public edition.</p>
+      </a>
+      <a class="tile t-chainalysis" href="usecases/illicit-exposure.html">
+        <h4>Illicit &amp; sanctioned exposure</h4>
+        <p>🔒 Restricted in this public edition.</p>
+      </a>
+      <a class="tile t-allium" href="apps/paper171-box-a/index.html">
+        <h4>Box A dashboards</h4>
+        <p>🔒 Restricted in this public edition.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="card" id="research">
+    <div class="kicker">Research router</div>
+    <h2>Start from the research question, not the data type</h2>
+    <p class="lede">The matrix above routes by <em>what the data is</em>. This one routes by <em>what you are trying to
+      establish</em> — with the caveat that would show up in referee comments if you skipped it.</p>
+
+    <div class="rq">
+      <div class="q">How much crypto value flows from country A to country B, and how has the corridor evolved?</div>
+      <div class="a">🔒 Restricted in this public edition.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">Which venues intermediate a country's crypto activity — centralized exchanges, DEXes, or hosted wallets?</div>
+      <div class="a">🔒 Restricted in this public edition.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">Is stablecoin adoption concentrated in a few jurisdictions, and is it retail or institutional?</div>
+      <div class="a">🔒 Restricted in this public edition.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">How much real economic activity do stablecoins carry, as opposed to bot and wash volume?</div>
+      <div class="a">→ <a class="badge b-allium" href="sources/allium.html">Allium</a>'s adjusted-volume methodology
+        (the one behind Visa's public dashboard).</div>
+      <div class="caveat">Caveat: "adjusted" is a vendor methodology, partly proprietary. Two vendors filtering
+        differently will not agree — report which one you used and why.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">Are stablecoin holders short-term traders or long-term savers, and how concentrated are holdings?</div>
+      <div class="a">🔒 Restricted in this public edition.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">What share of stablecoin activity touches sanctioned or illicit entities?</div>
+      <div class="a">🔒 Restricted in this public edition.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">Which price can I cite in a valuation, an NAV, or a policy paper?</div>
+      <div class="a">→ <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a> regulated benchmarks
+        (XBX, CD20, CADLI) with published methodologies; <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+        for long-tail assets with no regulated benchmark, flagged as indicative.</div>
+      <div class="caveat">Caveat: there is no single "true" crypto price — every vendor aggregates differently.
+        Name the benchmark and its methodology rather than writing "the price of BTC".</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">Is a DeFi protocol economically viable — does it earn more than it pays out?</div>
+      <div class="a">→ <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+        standardized fees → revenue → token incentives → earnings, comparable across 1,200+ protocols.</div>
+      <div class="caveat">Caveat: "revenue" is a vendor convention, not GAAP, and definitions vary by project.
+        Check the per-project definition before comparing across protocols.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">Can I verify a specific flow of funds, end to end, without an intermediary's word for it?</div>
+      <div class="a">→ <a class="badge b-allium" href="sources/allium.html">Allium</a> raw and decoded tables — SQL
+        over every block, transaction, log and trace.</div>
+      <div class="caveat">Caveat: addresses are pseudonymous, Bitcoin balances derive from unspent outputs rather
+        than an account field, and anything inside a centralized exchange is offchain and invisible.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    Crypto Data Catalog · facts verified 2026-08-13 from vendor documentation — pricing and coverage change frequently; see <a href="about.html">About</a> for the refresh policy.
+  </div>
+</footer>
+
+</body>
+</html>

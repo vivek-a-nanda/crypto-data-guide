@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dataset Index — Crypto Data Catalog</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<script src="assets/nav.js" data-active="datasets" data-lang="en" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Dataset index</h1>
+    <p class="sub">Every cataloged dataset across the five sources. Filter by source, hierarchy level, or cost tier,
+      or search by keyword (e.g. "wallet", "funding", "stablecoin", "cross-border", "revenue").</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="filters">
+      <div>
+        <label for="f-search">Search</label>
+        <input type="text" id="f-search" placeholder="e.g. wallet, stablecoin, OHLCV…" oninput="renderCatalog()">
+      </div>
+      <div>
+        <label for="f-source">Source</label>
+        <select id="f-source" onchange="renderCatalog()">
+          <option value="">All sources</option>
+          <option value="coindesk">CoinDesk Data</option>
+          <option value="coingecko">CoinGecko</option>
+          <option value="tokenterminal">Token Terminal</option>
+          <option value="allium">Allium</option>
+          <option value="chainalysis">Chainalysis</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-level">Hierarchy level</label>
+        <select id="f-level" onchange="renderCatalog()">
+          <option value="">All levels</option>
+          <option value="1">L1 · Blockchain</option>
+          <option value="2">L2 · Protocol</option>
+          <option value="3">L3 · Asset</option>
+          <option value="4">L4 · Market</option>
+          <option value="5">L5 · Application</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-cost">Cost tier</label>
+        <select id="f-cost" onchange="renderCatalog()">
+          <option value="">Any cost</option>
+          <option value="free">Free</option>
+          <option value="freemium">Freemium</option>
+          <option value="paid">Paid</option>
+          <option value="enterprise">Enterprise</option>
+        </select>
+      </div>
+      <div class="count" id="ds-count"></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dataset</th><th>Source</th><th>Level</th><th>Coverage</th><th>Access</th><th>Freshness</th><th>Cost</th>
+          </tr>
+        </thead>
+        <tbody id="ds-body"></tbody>
+      </table>
+    </div>
+    <p style="font-size:0.82rem; color:var(--ink-faint); margin-top:10px">Facts verified 2026-08-13 from vendor
+      documentation. Chainalysis entries are 🔒 restricted. Cost tiers:
+      Freemium = usable free tier with paid upgrades; Enterprise = sales-negotiated contract.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="index.html">Home</a></div>
+</footer>
+
+<script src="assets/catalog.js"></script>
+<script>renderCatalog();</script>
+
+</body>
+</html>

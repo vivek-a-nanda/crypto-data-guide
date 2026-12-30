@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "source": "CoinGecko",
+    "endpoint": "GET https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=2&page=1",
+    "note": "Static illustrative capture based on the official API docs sample. Values are illustrative, not live.",
+    "captured": "2026-08-13"
+  },
+  "data": [
+    {
+      "id": "bitcoin",
+      "symbol": "btc",
+      "name": "Bitcoin",
+      "current_price": 77671,
+      "market_cap": 1555886872303,
+      "market_cap_rank": 1,
+      "fully_diluted_valuation": 1631064161908,
+      "total_volume": 33235034316,
+      "high_24h": 78419,
+      "low_24h": 76696,
+      "price_change_24h": -747.34,
+      "price_change_percentage_24h": -0.95261,
+      "circulating_supply": 20030493,
+      "total_supply": 21000000,
+      "max_supply": 21000000,
+      "ath": 126080,
+      "atl": 67.81,
+      "last_updated": "2026-05-18T12:49:21.599Z"
+    },
+    {
+      "id": "ethereum",
+      "symbol": "eth",
+      "name": "Ethereum",
+      "current_price": 2954.12,
+      "market_cap": 355803459274,
+      "market_cap_rank": 2,
+      "total_volume": 18726501873,
+      "price_change_percentage_24h": -1.24,
+      "circulating_supply": 120426315,
+      "max_supply": null,
+      "last_updated": "2026-05-18T12:49:19.001Z"
+    }
+  ]
+}

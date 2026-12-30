@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinGecko — Crypto Data Catalog</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="coingecko" data-lang="en" data-root="../"></script>
+
+<header class="hero h-coingecko">
+  <div class="hero-inner">
+    <h1>CoinGecko</h1>
+    <p class="sub">The largest independent crypto data aggregator — broad market data across ~17–18k assets,
+      plus onchain DEX data via GeckoTerminal. Primary layers: <strong>Level 3 (asset)</strong> and
+      <strong>Level 4 (market)</strong>.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">Overview</div>
+    <h2>Who they are</h2>
+    <p class="lede">Founded 2014 in Singapore; not exchange-owned (unlike CoinMarketCap/Binance). Aggregates
+      volume-weighted average prices across venues with exchange trust scores. Coverage spans centralized exchanges,
+      derivatives, NFTs, and — via the integrated GeckoTerminal — onchain DEX data on 200+ networks. Widely cited by
+      Bloomberg, WSJ, and CNBC; ~10B API calls served monthly.</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="k">Assets</div><div class="v">~17,000–18,000+</div></div>
+      <div class="fact"><div class="k">Exchanges</div><div class="v">~1,000+ CEX · 1,800+ DEXes onchain</div></div>
+      <div class="fact"><div class="k">History</div><div class="v">Daily to 2013, hourly to 2018 (paid)</div></div>
+      <div class="fact"><div class="k">Freshness</div><div class="v">~30–60s cache; WebSocket on paid</div></div>
+      <div class="fact"><div class="k">Access</div><div class="v">REST v3, demo/pro API keys</div></div>
+      <div class="fact"><div class="k">Pricing</div><div class="v">Free demo → $35–$499/mo → Enterprise</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Coverage</div>
+    <h2>What you can get</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Family</th><th>Content</th><th>Hierarchy level</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Market snapshots</strong></td><td>Price, market cap, FDV, volume, supply, ATH/ATL, price-change windows, 600+ sector categories</td><td><span class="badge b-level">L3</span></td></tr>
+          <tr><td><strong>Historical series</strong></td><td>market_chart (price/cap/volume), OHLC candles; depth plan-gated: 1yr free → full since 2013 (Analyst+) → 5-minutely (Enterprise)</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>Exchanges</strong></td><td>Volumes (BTC-normalized), per-pair tickers with trust scores, volume charts</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>Derivatives</strong></td><td>Perps/futures tickers, open interest, derivatives-exchange data</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>Onchain DEX (GeckoTerminal)</strong></td><td>200+ networks, 1,800+ DEXes: pools, tokens, pool OHLCV, trades, megafilter</td><td><span class="badge b-level">L2</span></td></tr>
+          <tr><td><strong>Macro / other</strong></td><td>Global market stats, DeFi TVL, stablecoin category caps, NFT floors, trending, exchange rates</td><td><span class="badge b-level">L3–L5</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Access &amp; structure</div>
+    <h2>API structure</h2>
+    <ul class="tight">
+      <li>Demo base: <code class="inline">https://api.coingecko.com/api/v3</code> (header <code class="inline">x-cg-demo-api-key</code>)</li>
+      <li>Paid base: <code class="inline">https://pro-api.coingecko.com/api/v3</code> (header <code class="inline">x-cg-pro-api-key</code>)</li>
+      <li>Flat credit model: 1 call = 1 credit, any payload size; rate limits 100–500 calls/min by plan</li>
+      <li>Key endpoints: <code class="inline">/simple/price</code>, <code class="inline">/coins/markets</code>, <code class="inline">/coins/{id}/market_chart</code>, <code class="inline">/coins/{id}/ohlc</code>, <code class="inline">/exchanges</code>, <code class="inline">/derivatives</code>, <code class="inline">/global</code>, <code class="inline">/onchain/…</code></li>
+    </ul>
+
+    <h3>Sample: market snapshot + 30-day history</h3>
+<pre><span class="cm"># Snapshot of top coins</span>
+GET /coins/markets?vs_currency=usd&amp;order=market_cap_desc&amp;per_page=2
+
+[{ "id": "bitcoin", "symbol": "btc", "current_price": 77671,
+   "market_cap": 1555886872303, "market_cap_rank": 1,
+   "total_volume": 33235034316, "circulating_supply": 20030493,
+   "price_change_percentage_24h": -0.95, "ath": 126080 }, … ]
+
+<span class="cm"># 30-day series — granularity is automatic: 5-min ≤1d, hourly 2–90d, daily &gt;90d</span>
+GET /coins/bitcoin/market_chart?vs_currency=usd&amp;days=30
+
+{ "prices":        [[1779027899041, 77953.83], …],   <span class="cm">// [unix_ms, value]</span>
+  "market_caps":   [[1779027899041, 1561492954387], …],
+  "total_volumes": [[1779027899041, 33450938764], …] }</pre>
+    <p style="font-size:0.88rem">Static sample files: <a href="../samples/coingecko_markets.json">samples/coingecko_markets.json</a> ·
+      <a href="../samples/coingecko_market_chart.json">samples/coingecko_market_chart.json</a></p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Assessment</div>
+    <h2>Strengths &amp; limitations for analysts</h2>
+    <div class="two-col">
+      <div>
+        <div class="pro-title">Strengths</div>
+        <ul class="tight">
+          <li>Broadest long-tail coverage in one API — CEX + derivatives + NFT + onchain DEX.</li>
+          <li>Deep daily history (to 2013) for backtesting; generous free tier (10k calls/mo) for prototyping.</li>
+          <li>Independent and widely cited; trust scores mitigate wash-trading distortion.</li>
+          <li>Simple, predictable flat-credit pricing.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="con-title">Limitations</div>
+        <ul class="tight">
+          <li>No tick data or order-book depth; 30–60s cache — indicative, not execution-quality prices.</li>
+          <li>History and key endpoints heavily plan-gated (supply history is Enterprise-only).</li>
+          <li>Aggregated averages, not tradable quotes; methodology changes can affect series continuity.</li>
+          <li>Tier names changed during 2025 (Pro → Basic/Lite shuffle) — re-verify at procurement; demo tier requires attribution.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>Plans (approx., 2025–26):</strong> Demo free (10k credits/mo) · Basic $35/mo (100k) ·
+      Analyst $129/mo (500k, full history) · Lite $499/mo (2M) · Enterprise custom (5-min data, SLA).</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">References</div>
+    <h2>Sources</h2>
+    <ul class="tight">
+      <li>docs.coingecko.com — API reference &amp; endpoint overview</li>
+      <li>coingecko.com/en/api/pricing — plan comparison</li>
+      <li>coingecko.com/en/about — coverage figures</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">Facts verified 2026-08-13.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="../index.html">Home</a> · <a href="../datasets.html">Dataset index</a></div>
+</footer>
+
+</body>
+</html>

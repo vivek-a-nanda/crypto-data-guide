@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allium — Crypto Data Catalog</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="allium" data-lang="en" data-root="../"></script>
+
+<header class="hero h-allium">
+  <div class="hero-inner">
+    <h1>Allium</h1>
+    <p class="sub">Enterprise onchain data — raw, decoded, and enriched blockchain datasets for ~100+ chains,
+      queryable in SQL and streamable in seconds. Primary layers: <strong>Level 1 (blockchain)</strong> and
+      <strong>Level 2 (protocol)</strong>, with stablecoin analytics at Level 5.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">Overview</div>
+    <h2>Who they are</h2>
+    <p class="lede">Positions itself as the "system of record for onchain finance": ingests raw blockchain events,
+      verifies and reconciles them, and delivers finance-ready datasets via SQL IDE (Explorer), streams (Datastreams),
+      REST APIs, and warehouse shares (Snowflake / BigQuery / Databricks). Customers include Visa, Stripe, Grayscale,
+      the Federal Reserve, and Big Four audit firms; it powers Visa's public Onchain Analytics stablecoin dashboard.
+      SOC 1 &amp; SOC 2 certified.</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="k">Chains</div><div class="v">~100–150 (varies by product)</div></div>
+      <div class="fact"><div class="k">Schemas</div><div class="v">Raw · decoded (10k+ protocols) · enriched</div></div>
+      <div class="fact"><div class="k">History</div><div class="v">Full, from genesis</div></div>
+      <div class="fact"><div class="k">Latency</div><div class="v">~1h batch · 1–3s streaming</div></div>
+      <div class="fact"><div class="k">Access</div><div class="v">SQL IDE · API · Kafka/PubSub/SNS · warehouse shares</div></div>
+      <div class="fact"><div class="k">Pricing</div><div class="v">Enterprise contracts; 100-unit free trial</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Coverage</div>
+    <h2>Schema tiers</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Tier</th><th>Tables (examples)</th><th>What it answers</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Raw</strong></td>
+            <td><code class="inline">ethereum.raw.blocks</code> · <code class="inline">ethereum.raw.transactions</code> · logs · traces</td>
+            <td>Everything that happened onchain — including <strong>any wallet address's full transaction history</strong> (filter by from/to address)</td>
+          </tr>
+          <tr>
+            <td><strong>Decoded</strong></td>
+            <td>Decoded logs/traces for 10,000+ protocols</td>
+            <td>Human-readable contract events without writing ABI decoders</td>
+          </tr>
+          <tr>
+            <td><strong>Enriched verticals</strong></td>
+            <td><code class="inline">ethereum.dex.trades</code> · <code class="inline">crosschain.assets.transfers</code> · balances · lending · perpetuals · NFT trades (wash-trade flags) · bridges · stablecoin metrics · <code class="inline">identity</code> labels · prices</td>
+            <td>Finance-ready analysis: USD amounts precomputed, entities labeled, wash trades flagged</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Stablecoin specialty</h3>
+    <p style="font-size:0.9rem; color:var(--ink-soft)">Allium's stablecoin vertical powers Visa's Onchain Analytics
+      dashboard (visaonchainanalytics.com) using an <strong>"adjusted volume" methodology</strong> that filters bot, wash,
+      and inorganic activity — e.g. June 2026 recorded $1.79T adjusted monthly volume (USDC ~67%, USDT ~32%) versus a far
+      larger raw figure. This is the reference dataset for real stablecoin payment activity.</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Access &amp; structure</div>
+    <h2>Products &amp; sample query</h2>
+    <ul class="tight">
+      <li><strong>Explorer:</strong> SQL IDE over <code class="inline">&lt;chain&gt;.&lt;schema&gt;.&lt;table&gt;</code>; queries also runnable via API (async: run → poll status → fetch results)</li>
+      <li><strong>Datastreams:</strong> Kafka / Google Pub/Sub / Amazon SNS / websockets, ~1–3s after block confirmation</li>
+      <li><strong>Developer APIs:</strong> REST for balances, transfers, prices (sub-second reads)</li>
+      <li><strong>Datashares:</strong> tables delivered into your own Snowflake / BigQuery / Databricks</li>
+      <li>Auth: API key via <code class="inline">X-API-KEY</code> header (app.allium.so)</li>
+    </ul>
+
+    <h3>Sample: wallet-address transaction history (the FAQ question)</h3>
+<pre><span class="cm">-- All ETH transfers sent or received by one address, most recent first</span>
+SELECT block_timestamp, hash, from_address, to_address,
+       value / 1e18 AS eth_value
+FROM   ethereum.raw.transactions
+WHERE  from_address = lower('0x28c6c06298d514db089934071355e5743bf21d60')
+   OR  to_address   = lower('0x28c6c06298d514db089934071355e5743bf21d60')
+ORDER  BY block_timestamp DESC
+LIMIT  100;</pre>
+
+    <h3>Sample: daily DEX volume on Ethereum</h3>
+<pre><span class="cm">-- Daily DEX volume and trader counts, last 30 days</span>
+SELECT date(block_timestamp)                     AS date,
+       count(*)                                  AS num_trades,
+       count(DISTINCT transaction_from_address)  AS distinct_traders,
+       sum(usd_amount)                           AS total_usd_volume
+FROM   ethereum.dex.trades
+WHERE  block_timestamp &gt;= current_timestamp - INTERVAL '30 days'
+GROUP BY 1 ORDER BY 1 DESC;
+
+<span class="cm">-- date        num_trades  distinct_traders  total_usd_volume</span>
+<span class="cm">-- 2026-08-12     412,318            98,204  2,141,530,882.14</span>
+<span class="cm">-- 2026-08-11     389,552            91,877  1,876,204,113.02</span></pre>
+    <p style="font-size:0.88rem">Static sample file: <a href="../samples/allium_dex_daily_volume.json">samples/allium_dex_daily_volume.json</a></p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Assessment</div>
+    <h2>Strengths &amp; limitations for analysts</h2>
+    <div class="two-col">
+      <div>
+        <div class="pro-title">Strengths</div>
+        <ul class="tight">
+          <li>Institutional trust: SOC 1/2, SLAs, used by Visa, the Fed, and Big Four auditors — strong data-lineage story.</li>
+          <li>Warehouse-native delivery fits existing BI/SQL tooling; no blockchain infrastructure needed.</li>
+          <li>Finance-ready enrichments (USD amounts, wash-trade flags, entity labels/clustering) cut modeling work.</li>
+          <li>Both batch (~1h) and streaming (~1–3s) from the same schemas; full history from genesis.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="con-title">Limitations</div>
+        <ul class="tight">
+          <li>Enterprise-only, opaque pricing; free trial limited to 100 Explorer Units — poor fit for individual ad-hoc use.</li>
+          <li>Chain-count claims vary by page (80/130/150+) — verify per-chain availability in docs.</li>
+          <li>Adjusted-volume and accuracy figures are vendor claims with partly proprietary methodology.</li>
+          <li>Batch freshness (~1h) needs the paid streaming tier for intraday use.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>Interpretation caveats for wallet analysis:</strong> addresses are pseudonymous (one entity
+      = many addresses); Bitcoin's UTXO model derives balances from unspent outputs; and activity inside centralized
+      exchanges is offchain — deposits are visible, internal trades are not.</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">References</div>
+    <h2>Sources</h2>
+    <ul class="tight">
+      <li>allium.so · docs.allium.so — product &amp; schema docs</li>
+      <li>docs.allium.so/historical-verticals — DEX trades, transfers, identity</li>
+      <li>allium.so/blog — Visa × Allium stablecoin methodology</li>
+      <li>visaonchainanalytics.com — public dashboard powered by Allium</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">Facts verified 2026-08-13.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="../index.html">Home</a> · <a href="../datasets.html">Dataset index</a></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Terminal — Crypto Data Catalog</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="tokenterminal" data-lang="en" data-root="../"></script>
+
+<header class="hero h-tokenterminal">
+  <div class="hero-inner">
+    <h1>Token Terminal</h1>
+    <p class="sub">Financial fundamentals for blockchains and dapps — fees, revenue, earnings, P/S — standardized
+      so protocols read like companies. Primary layer: <strong>Level 2 (protocol &amp; smart contract)</strong>.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">Overview</div>
+    <h2>Who they are</h2>
+    <p class="lede">Helsinki-founded platform that decodes raw onchain events itself (no oracle or third-party
+      dependency) and normalizes them into standardized, comparable financial metrics. Its <em>Crypto Fundamentals</em>
+      app is distributed on the Bloomberg App Portal, putting these metrics inside Bloomberg Terminal workflows.
+      Think "income statements for protocols".</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="k">Coverage</div><div class="v">100+ chains · 1,200+ apps · 3,000+ assets</div></div>
+      <div class="fact"><div class="k">Metrics</div><div class="v">Fees, revenue, earnings, TVL, users, P/S, P/F</div></div>
+      <div class="fact"><div class="k">History</div><div class="v">Full, from each project's launch</div></div>
+      <div class="fact"><div class="k">Granularity</div><div class="v">Daily time series</div></div>
+      <div class="fact"><div class="k">Access</div><div class="v">Web · Sheets/Excel · REST v2 · Snowflake/BigQuery</div></div>
+      <div class="fact"><div class="k">Pricing</div><div class="v">Free web tier · Pro $350/mo · API custom</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Coverage</div>
+    <h2>The standardized metric model</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Group</th><th>Metrics</th><th>Analyst analogue</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Income statement</strong></td><td>Fees → supply-side fees → revenue → cost of revenue → operating expenses → token incentives → earnings</td><td>P&amp;L, with token incentives treated as an expense (like SBC)</td></tr>
+          <tr><td><strong>Valuation</strong></td><td>P/F (price-to-fees), P/S (price-to-sales), circulating &amp; fully diluted market cap</td><td>Multiples-based comps</td></tr>
+          <tr><td><strong>Usage</strong></td><td>TVL, daily/monthly active users, transaction counts, ARPU/AFPU, trading volume</td><td>KPIs / operating metrics</td></tr>
+          <tr><td><strong>Other</strong></td><td>Developer activity (core devs, commits), treasury balances &amp; flows, insider transactions, cohort analysis</td><td>Alt-data &amp; governance signals</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.9rem; color:var(--ink-soft)">Definitions are consistent across all 1,200+ projects, enabling
+      apples-to-apples screens (e.g. "L2s by revenue growth, P/S &lt; 20").</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Access &amp; structure</div>
+    <h2>API structure</h2>
+    <ul class="tight">
+      <li>Base: <code class="inline">https://api.tokenterminal.com/v2</code> · auth <code class="inline">Authorization: Bearer {key}</code> · 1,000 req/min</li>
+      <li>Key endpoints: <code class="inline">/v2/projects</code>, <code class="inline">/v2/projects/{id}/metrics</code>, <code class="inline">/v2/projects/{id}/financials</code>, <code class="inline">/v2/metrics/…</code> (cross-project)</li>
+      <li>No-code paths: Google Sheets / Excel plugins, free web app with CSV export</li>
+      <li>Warehouse: Snowflake / BigQuery data shares (e.g. <code class="inline">tt_metrics.metrics</code>) on the Data Room tier</li>
+    </ul>
+
+    <h3>Sample: daily fees &amp; revenue for Uniswap</h3>
+<pre><span class="cm"># Request</span>
+GET /v2/projects/uniswap/metrics
+      ?metric_ids=fees,revenue&amp;chain_ids=ethereum,base
+      &amp;start=2024-01-01&amp;end=2024-01-31
+Authorization: Bearer {TT_API_KEY}
+
+<span class="cm"># Response (abbreviated; partial-success model: valid series in data, bad params in errors)</span>
+{ "data": [
+    { "timestamp": "2024-01-31", "project_id": "uniswap",
+      "chain": "ethereum", "fees": 1500000, "revenue": 450000 },
+    { "timestamp": "2024-01-31", "project_id": "uniswap",
+      "chain": "base",     "fees": 210000,  "revenue": 63000 }
+  ], "errors": [] }</pre>
+    <p style="font-size:0.88rem">Static sample file: <a href="../samples/tokenterminal_uniswap_metrics.json">samples/tokenterminal_uniswap_metrics.json</a></p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Assessment</div>
+    <h2>Strengths &amp; limitations for analysts</h2>
+    <div class="two-col">
+      <div>
+        <div class="pro-title">Strengths</div>
+        <ul class="tight">
+          <li>GAAP-like standardized metrics — equity-style comparison across 1,200+ protocols.</li>
+          <li>First-party onchain indexing; Bloomberg Terminal distribution adds institutional credibility.</li>
+          <li>Full history to project launch, daily granularity — good for trend and comps work.</li>
+          <li>Consumption paths match analyst workflows: Sheets/Excel, API/SDKs, warehouse shares, free web tier.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="con-title">Limitations</div>
+        <ul class="tight">
+          <li>Fundamentals only — no market microstructure; long-tail and non-revenue tokens absent.</li>
+          <li>"Revenue" definitions are vendor conventions, not GAAP — imperfect comparability with DefiLlama/Messari.</li>
+          <li>Daily granularity; API tier custom-priced only.</li>
+          <li>Historical revisions occur when methodology or contract mappings update — cached extracts can drift.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>Plans (approx., 2025–26):</strong> Free (full web history, Sheets/Excel, 3 dashboards, CSV) ·
+      Pro $350/mo · API custom (250k req/day) · Data Room / Enterprise custom (Snowflake/BigQuery, SLA).</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">References</div>
+    <h2>Sources</h2>
+    <ul class="tight">
+      <li>tokenterminal.com/docs/api-reference — API docs</li>
+      <li>tokenterminal.com/pricing — plans</li>
+      <li>tokenterminal.com/explorer/metrics/revenue — metric definitions</li>
+      <li>Bloomberg App Portal launch announcement (May 2023)</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">Facts verified 2026-08-13.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="../index.html">Home</a> · <a href="../datasets.html">Dataset index</a></div>
+</footer>
+
+</body>
+</html>

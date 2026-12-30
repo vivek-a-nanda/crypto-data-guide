@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>크립토 데이터 카탈로그 — 홈</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="home" data-lang="ko" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>크립토 데이터는 어디에서 오는가?</h1>
+    <p class="sub">크립토 시장 데이터는 계층적으로 생성됩니다 — 맨 아래의 원시 블록(block)에서 맨 위의 기관
+      애플리케이션까지. 이 카탈로그는 각 계층에 특화된 다섯 개의 데이터 소스를 다룹니다.
+      배지를 클릭하면 해당 소스의 카탈로그 페이지로 이동하며, <a href="datasets.html" style="color:#cfe3ff">데이터셋 인덱스</a>에서 전체 목록을 검색할 수 있습니다.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card" id="hierarchy">
+    <div class="kicker">시장 계층 구조</div>
+    <h2>블록(block)에서 코인 거래(coin trade)까지</h2>
+
+    <div class="legend">
+      <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a>
+      <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+      <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+      <a class="badge b-allium" href="sources/allium.html">Allium</a>
+      <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a>
+      <span class="lg-note">— 각 계층의 배지는 그 계층을 커버하는 소스입니다 (주력 소스가 먼저)</span>
+    </div>
+
+    <p class="flow-caption">▲ 위로 갈수록 가치와 추상화 수준이 높아집니다 — 데이터는 결제(정산) 계층에서 애플리케이션 계층으로 흐릅니다</p>
+    <div class="stack">
+
+      <div class="layer">
+        <div class="lvl">5</div>
+        <div>
+          <h4>애플리케이션 &amp; 기관 계층</h4>
+          <div class="desc">크립토와 전통 금융의 접점: 스테이블코인 결제(Visa, Stripe), 현물 BTC/ETH ETF, 실물자산(RWA) 토큰화, 규제(GENIUS Act, MiCA) — 그리고 가치가 <em>국가 간</em> 어디로 이동하는가.</div>
+          <div class="data-kinds">데이터: 스테이블코인 정산 볼륨 · 국가쌍 간 크로스보더 흐름 · ETF 벤치마크 &amp; 지수 값 · 조정 볼륨 분석 · 밸류에이션용 프로토콜 수익</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+          <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a>
+          <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>
+          <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="layer">
+        <div class="lvl">4</div>
+        <div>
+          <h4>시장 &amp; 거래 계층 — "코인 거래"</h4>
+          <div class="desc">가격 발견이 일어나는 곳: CEX 오더북, DEX AMM 풀, 현물·파생상품 시장, 기준 지수, 시가총액.</div>
+          <div class="data-kinds">데이터: OHLCV 캔들 · 틱 체결 · 오더북 뎁스 · 펀딩레이트 &amp; 미결제약정 · 지수 값(XBX, CD20) · 집계 가격</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>
+          <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="layer">
+        <div class="lvl">3</div>
+        <div>
+          <h4>자산 &amp; 토큰 계층</h4>
+          <div class="desc">투자 대상 그 자체: 네이티브 코인(BTC, ETH), ERC-20 토큰, 스테이블코인(USDT, USDC), 랩드 자산, NFT — 그리고 이들의 공급 경제학.</div>
+          <div class="data-kinds">데이터: 유통·최대 공급량 · 시가총액 &amp; FDV · 스테이블코인 발행량 &amp; 페그 · 보유자 분포 · 토큰 메타데이터</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+          <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+          <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="layer">
+        <div class="lvl">2</div>
+        <div>
+          <h4>프로토콜 &amp; 스마트 컨트랙트 계층</h4>
+          <div class="desc">프로그래밍 가능한 금융: DeFi 프로토콜(Uniswap, Aave), 토큰 표준, 브리지. 프로토콜의 건전성은 기업 손익계산서처럼 수수료·수익·TVL로 읽습니다.</div>
+          <div class="data-kinds">데이터: 프로토콜 수수료 &amp; 수익 · TVL · 디코딩된 컨트랙트 이벤트 · DEX 스왑 &amp; 유동성 · 활성 사용자 · 개발자 활동</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+          <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+        </div>
+      </div>
+      <div class="connector"></div>
+
+      <div class="layer">
+        <div class="lvl">1</div>
+        <div>
+          <h4>블록체인 &amp; 합의 계층 — "블록"</h4>
+          <div class="desc">모든 것의 결제(정산) 기반: 블록, 트랜잭션, 가스 수수료, 밸리데이터/채굴자. 상위 계층의 모든 데이터셋은 결국 여기서 파생됩니다 — 특정 지갑 주소의 전체 거래 내역도 포함해서요.</div>
+          <div class="data-kinds">데이터: 원시 블록 &amp; 트랜잭션 · 로그 &amp; 트레이스 · 가스 가격 · 밸리데이터/스테이킹 통계 · 활성 주소 · 지갑 잔고</div>
+        </div>
+        <div class="srcs">
+          <a class="badge b-allium" href="sources/allium.html">Allium</a>
+          <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>
+          <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>질문에서 출발하기</h3>
+    <ul class="tight">
+      <li><strong>밸류에이션/NAV에 쓸 방어 가능한 가격·지수가 필요하다면?</strong> → 레벨 4, <a href="sources/coindesk.html">CoinDesk Data</a> (FCA 규제 벤치마크 XBX, CD20, CADLI).</li>
+      <li><strong>시장 전체 스크리닝이나 광범위한 가격 히스토리가 필요하다면?</strong> → 레벨 3–4, <a href="sources/coingecko.html">CoinGecko</a> (1만 7천+ 자산, 2013년부터의 일별 히스토리).</li>
+      <li><strong>프로토콜을 주식처럼 밸류에이션(P/S, 수익, 이익)하려면?</strong> → 레벨 2, <a href="sources/tokenterminal.html">Token Terminal</a>.</li>
+      <li><strong>지갑 거래 추적이나 스테이블코인 자금 흐름 분석이라면?</strong> → 레벨 1–2 &amp; 5, <a href="sources/allium.html">Allium</a> (원시/디코딩/가공 온체인 데이터를 SQL로).</li>
+      <li><strong>가치가 어디로 이동했는지 — 어느 국가, 어느 회랑인지 묻는다면?</strong> → 레벨 5, <a href="sources/chainalysis.html">Chainalysis</a> (🔒).</li>
+      <li><strong>표 하나를 찾는 게 아니라 하나의 작업 전체를 수행하려면?</strong> → <a href="#usecases">유스케이스</a> (🔒 이 공개판에서는 제한됨).</li>
+      <li><strong>이런 질문이 더 있다면?</strong> → <a href="faq.html">애널리스트 FAQ</a>.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="assignment">
+    <div class="kicker">비공개</div>
+    <h2>각 소스가 왜 그 자리에 있는가</h2>
+    <div class="note restricted"><strong>🔒 제한된 콘텐츠.</strong> 이 부분은 라이선스가 있거나 기밀인 자료에 근거하므로 공개판에서 제외했습니다.</div>
+  </section>
+
+  <section class="card" id="level-guide">
+    <div class="kicker">레벨 가이드</div>
+    <h2>각 레벨 들여다보기: 정의, 존재 이유, 데이터의 실제 모습</h2>
+    <p class="lede">각 레벨을 같은 형식으로 설명합니다: 쉬운 정의, 애널리스트에게 중요한 이유, 그리고 해당 소스에서
+      받게 될 데이터 형태의 <strong>합성(synthetic) 예시</strong> — 값은 지어낸 것이지만 컬럼 이름은 실제입니다.
+      낯선 용어는 <a href="glossary.html">용어집</a>에서 확인하세요.</p>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">레벨 1</span> 블록체인 &amp; 합의 — "블록"</h3>
+      <p><span class="lbl">정의.</span> 원장 그 자체입니다: 전 세계 컴퓨터들이 합의 메커니즘으로 거래의 순서에
+        합의하고, 몇 초~몇 분마다 블록으로 묶어 기록합니다. 모든 가치 이동이 이 원장의 한 행이며 영구히 공개됩니다.</p>
+      <p><span class="lbl">왜 중요한가.</span> 다른 모든 데이터셋이 여기서 계산되는 원본(ground truth)입니다.
+        자금 흐름 검증, 지갑 감사, 실제 네트워크 활동 집계가 필요하면 이 레벨로 옵니다 — 이 레벨에는 추정치가
+        없습니다.</p>
+      <p><span class="lbl">데이터 예시</span> — 트랜잭션당 한 행, Allium의
+        <code class="inline">ethereum.raw.transactions</code> 테이블 형태:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>block_number</th><th>block_timestamp</th><th>hash</th><th>from_address</th><th>to_address</th><th>value_eth</th><th>gas_used</th><th>gas_price_gwei</th></tr></thead>
+          <tbody>
+            <tr><td>23145601</td><td>2026-08-12 09:14:35</td><td>0x7f3a…9c21</td><td>0x28c6…1d60</td><td>0xa0b8…eb48</td><td>12.500</td><td>21000</td><td>4.2</td></tr>
+            <tr><td>23145601</td><td>2026-08-12 09:14:35</td><td>0x91be…04d7</td><td>0x51a2…77f0</td><td>0x3fc9…12aa</td><td>0.000</td><td>184230</td><td>4.5</td></tr>
+            <tr><td>23145602</td><td>2026-08-12 09:14:47</td><td>0xc25d…8e13</td><td>0x8ba1…c301</td><td>0x28c6…1d60</td><td>3.075</td><td>21000</td><td>3.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">읽는 법: 1행은 지갑 간 12.5 ETH 송금. 2행은 ETH를 0만큼 보내면서 가스를 많이 소모 —
+        스마트 컨트랙트 호출(예: 토큰 스왑)이며 그 내용은 레벨 2에서 드러납니다.</p>
+      <p class="src-line">소스: <a class="badge b-allium" href="sources/allium.html">Allium</a>
+        <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a> (BTC/ETH 네트워크 지표만)
+        <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a> (🔒)</p>
+    </div>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">레벨 2</span> 프로토콜 &amp; 스마트 컨트랙트</h3>
+      <p><span class="lbl">정의.</span> 체인 위에 배포된 프로그램("스마트 컨트랙트")으로, 회사가 주문 흐름을
+        운영하지 않아도 거래소·대출·토큰 발행 같은 금융 서비스를 구현합니다. 이들의 활동은 레벨 1 트랜잭션 안에
+        기계가 읽을 수 있는 이벤트로 기록됩니다.</p>
+      <p><span class="lbl">왜 중요한가.</span> 프로토콜은 수수료를 벌고 예치금을 보유하므로 기업처럼 분석할 수
+        있습니다: 수익, 비용, 고객. 이 레벨이 "블록체인에서 무언가 일어났다"를 "Uniswap이 어제 수수료로 150만
+        달러를 벌었다"로 바꿔줍니다.</p>
+      <p><span class="lbl">데이터 예시</span> — 프로토콜×일 단위 한 행, Token Terminal 표준화 지표 형태:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>date</th><th>project</th><th>chain</th><th>fees_usd</th><th>revenue_usd</th><th>tvl_usd</th><th>daily_active_users</th></tr></thead>
+          <tbody>
+            <tr><td>2026-08-12</td><td>uniswap</td><td>ethereum</td><td>1,512,000</td><td>453,600</td><td>4,120,000,000</td><td>61,240</td></tr>
+            <tr><td>2026-08-12</td><td>aave</td><td>ethereum</td><td>842,000</td><td>126,300</td><td>11,830,000,000</td><td>9,410</td></tr>
+            <tr><td>2026-08-12</td><td>uniswap</td><td>base</td><td>228,000</td><td>68,400</td><td>391,000,000</td><td>44,020</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">읽는 법: "fees"는 사용자가 낸 총액, "revenue"는 그중 프로토콜이 가져가는 몫
+        (나머지는 유동성 공급자 몫), TVL은 운용 중인 예치금 — AUM과 유사합니다.</p>
+      <p class="src-line">소스: <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+        <a class="badge b-allium" href="sources/allium.html">Allium</a> (디코딩 이벤트)
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> (DEX 풀)</p>
+    </div>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">레벨 3</span> 자산 &amp; 토큰</h3>
+      <p><span class="lbl">정의.</span> 투자 대상 그 자체: 체인의 네이티브 코인(BTC, ETH), 그 위에 발행된 토큰
+        (USDC, UNI), 그리고 공급 메커니즘 — 몇 개가 존재하고, 존재할 수 있고, 실제로 유통되는가.</p>
+      <p><span class="lbl">왜 중요한가.</span> 공급량은 모든 밸류에이션의 분모입니다. 시가총액, 향후 물량 해제로
+        인한 희석 위험(FDV vs 시총), 스테이블코인이 실제로 $1.00 페그를 지키는지가 모두 이 레벨의 문제입니다.</p>
+      <p><span class="lbl">데이터 예시</span> — 자산당 한 행, CoinGecko <code class="inline">/coins/markets</code>
+        응답 형태:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>asset</th><th>price_usd</th><th>market_cap_usd</th><th>circulating_supply</th><th>max_supply</th><th>fdv_usd</th><th>chg_24h</th></tr></thead>
+          <tbody>
+            <tr><td>bitcoin (BTC)</td><td>77,671</td><td>1,555,886,872,303</td><td>20,030,493</td><td>21,000,000</td><td>1,631,064,161,908</td><td>-0.95%</td></tr>
+            <tr><td>ethereum (ETH)</td><td>2,954.12</td><td>355,803,459,274</td><td>120,426,315</td><td>—</td><td>—</td><td>-1.24%</td></tr>
+            <tr><td>usd-coin (USDC)</td><td>0.9998</td><td>74,918,204,551</td><td>74,933,190,113</td><td>—</td><td>—</td><td>+0.01%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">읽는 법: BTC는 최대 공급이 고정(희소성 논리), ETH는 상한 없음, USDC 가격이 ~$1.00에
+        고정된 것은 스테이블코인 페그가 작동 중이라는 뜻 — 여기서 벗어나면 리스크 이벤트입니다.</p>
+      <p class="src-line">소스: <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+        <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>
+        <a class="badge b-allium" href="sources/allium.html">Allium</a> (잔고, 보유자)
+        <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a> (🔒)</p>
+    </div>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">레벨 4</span> 시장 &amp; 거래 — "코인 거래"</h3>
+      <p><span class="lbl">정의.</span> 자산이 손바뀜하는 곳: 오더북을 운영하는 중앙화 거래소와 자동화 풀(AMM)로
+        움직이는 탈중앙화 거래소 수백 곳, 그 위의 파생상품까지. 거래가 파편화되어 있어 여러 거래소를 평균한
+        기준 <em>지수</em>가 인용 가능한 하나의 가격을 제공합니다.</p>
+      <p><span class="lbl">왜 중요한가.</span> 가격 발견의 레벨입니다 — 성과, 리스크, 백테스트에 필요한 모든 것:
+        캔들, 개별 체결, 오더북 뎁스, 선물 포지셔닝.</p>
+      <p><span class="lbl">데이터 예시</span> — 비트코인 지수의 일별 OHLCV 캔들(한 행이 하루의 거래를 시가·고가·
+        저가·종가 + 거래량으로 요약), CoinDesk XBX 시계열 형태:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>date</th><th>open_usd</th><th>high_usd</th><th>low_usd</th><th>close_usd</th><th>volume_btc</th></tr></thead>
+          <tbody>
+            <tr><td>2026-08-12</td><td>78,410</td><td>79,105</td><td>76,982</td><td>77,671</td><td>24,318</td></tr>
+            <tr><td>2026-08-11</td><td>77,850</td><td>78,940</td><td>77,214</td><td>78,410</td><td>19,552</td></tr>
+            <tr><td>2026-08-10</td><td>79,120</td><td>79,377</td><td>77,205</td><td>77,850</td><td>21,077</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">읽는 법: 한 행 = 하루를 네 개의 가격과 거래량으로 압축 — 차트와 백테스트의 표준
+        입력입니다. 같은 레벨에서 개별 체결("틱")과 대기 매수/매도 주문("오더북")도 제공되어 미시구조 분석에
+        쓰입니다.</p>
+      <p class="src-line">소스: <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>
+        <a class="badge b-allium" href="sources/allium.html">Allium</a> (온체인 DEX 체결)</p>
+    </div>
+
+    <div class="lvl-block">
+      <h3><span class="lvl-chip">레벨 5</span> 애플리케이션 &amp; 기관</h3>
+      <p><span class="lbl">정의.</span> 크립토 인프라가 주류 금융에 쓰이는 곳: 결제·정산에 쓰이는 스테이블코인,
+        증권 계좌에서 살 수 있게 크립토를 감싼 ETF, 토큰으로 발행되는 전통 자산(국채, 펀드).</p>
+      <p><span class="lbl">왜 중요한가.</span> 채택(adoption)의 증거가 있는 레벨 — 규제기관, 기업, 자산배분 결정이
+        모두 여기서 움직입니다. 분석 과제는 진짜 경제 활동과 봇 노이즈의 구분이며, "조정(adjusted)" 지표가 존재하는
+        이유입니다.</p>
+      <p><span class="lbl">데이터 예시</span> — 월별 스테이블코인 정산, 원시 vs 봇 필터링, Visa/Allium 조정 볼륨
+        대시보드 형태:</p>
+      <div class="tbl-wrap">
+        <table class="mini">
+          <thead><tr><th>month</th><th>stablecoin</th><th>raw_volume_usd</th><th>adjusted_volume_usd</th><th>adjusted_share</th></tr></thead>
+          <tbody>
+            <tr><td>2026-06</td><td>USDC</td><td>9,870,000,000,000</td><td>1,205,000,000,000</td><td>67%</td></tr>
+            <tr><td>2026-06</td><td>USDT</td><td>6,240,000,000,000</td><td>576,000,000,000</td><td>32%</td></tr>
+            <tr><td>2026-06</td><td>기타</td><td>410,000,000,000</td><td>14,000,000,000</td><td>1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="gloss-hint">읽는 법: 이 예시에서 원시 온체인 볼륨은 실제 활동을 약 8배 과대평가합니다 — 조정 컬럼이
+        봇과 워시 트레이딩을 걸러내 실질 결제를 근사합니다. 헤드라인 수치를 볼 때는 항상 어떤 방법론인지 확인하세요.</p>
+
+      <div class="note restricted"><strong>🔒 제한된 콘텐츠.</strong> 이 부분은 라이선스가 있거나 기밀인 자료에 근거하므로 공개판에서 제외했습니다.</div>
+      <p class="src-line">소스: <a class="badge b-allium" href="sources/allium.html">Allium</a>
+        <a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a> (🔒)
+        <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a> (ETF 벤치마크)
+        <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a></p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">다섯 개의 소스</div>
+    <h2>카탈로그 항목</h2>
+    <div class="tile-grid">
+      <a class="tile t-coindesk" href="sources/coindesk.html">
+        <h4>CoinDesk Data</h4>
+        <p>규제 지수(XBX, CD20, CADLI), 2010년까지의 틱 단위 시장 데이터, 오더북, 파생상품, 뉴스. 엔터프라이즈 가격 정책.</p>
+      </a>
+      <a class="tile t-coingecko" href="sources/coingecko.html">
+        <h4>CoinGecko</h4>
+        <p>가장 광범위한 어그리게이터: 약 1만 7천 자산, 거래소, 파생상품, NFT, 온체인 DEX(GeckoTerminal). 무료 티어 제공.</p>
+      </a>
+      <a class="tile t-tokenterminal" href="sources/tokenterminal.html">
+        <h4>Token Terminal</h4>
+        <p>1,200+ 프로토콜의 표준화된 펀더멘털 — 수수료, 수익, 이익, P/S — 기업 재무제표처럼. 무료 웹 티어 제공.</p>
+      </a>
+      <a class="tile t-allium" href="sources/allium.html">
+        <h4>Allium</h4>
+        <p>엔터프라이즈 온체인 데이터: 약 100+ 체인의 원시→디코딩→가공 SQL 테이블, 스트리밍, 스테이블코인 분석, 지갑 신원.</p>
+      </a>
+      <a class="tile t-chainalysis" href="sources/chainalysis.html">
+        <h4>Chainalysis</h4>
+        <p>🔒 이 공개판에서는 제한된 콘텐츠입니다.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="card" id="matrix">
+    <div class="kicker">빠른 라우터</div>
+    <h2>어떤 데이터에 어떤 소스를 쓸까</h2>
+    <p class="lede">● 완전 커버 · ◐ 부분 커버 · — 미커버 · 🔒 제한됨. 전체 검색 목록은 <a href="datasets.html">데이터셋 인덱스</a>에서.
+      데이터 종류가 아니라 연구 질문에서 출발하려면 아래 <a href="#research">리서치 라우터</a>를 보십시오.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>데이터 니즈</th>
+            <th style="color:var(--coindesk)">CoinDesk Data</th>
+            <th style="color:var(--coingecko)">CoinGecko</th>
+            <th style="color:var(--tokenterminal)">Token Terminal</th>
+            <th style="color:var(--allium)">Allium</th>
+            <th style="color:var(--chainalysis)">Chainalysis</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>기준 가격 / 규제 지수</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>광범위한 시장 스냅샷 (1만 7천+ 자산)</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">🔒</td></tr>
+          <tr><td>틱 거래 / 오더북 심도</td><td class="dot full">●</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>파생상품 (펀딩, 미결제약정)</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>지갑 단위 거래 &amp; 잔고</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>프로토콜 펀더멘털 (수수료, 수익, P/S)</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>TVL &amp; DeFi 사용 지표</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>원시 / 디코딩 온체인 (블록, 이벤트, SQL)</td><td class="dot part">◐</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>DEX 거래 &amp; 유동성 풀</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>스테이블코인 발행 &amp; 결제 흐름</td><td class="dot part">◐</td><td class="dot part">◐</td><td class="dot part">◐</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>국가·회랑별 크로스보더 흐름</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">🔒</td></tr>
+          <tr><td>관할권별 스테이블코인 활동</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">🔒</td></tr>
+          <tr><td>지갑 / 엔터티 신원 &amp; 클러스터링</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>불법 / 제재 대상 익스포저</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>보유 집중도 &amp; 보유기간</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+          <tr><td>NFT 시장 데이터</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot none">🔒</td></tr>
+          <tr><td>뉴스 피드</td><td class="dot full">●</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">—</td><td class="dot none">🔒</td></tr>
+          <tr><td>무료 / 저비용 진입점</td><td class="dot none">—</td><td class="dot full">●</td><td class="dot full">●</td><td class="dot part">◐</td><td class="dot none">🔒</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="usecases">
+    <div class="kicker">유스케이스</div>
+    <h2>공급사가 아니라 업무에서 출발하기</h2>
+    <p class="lede">소스 페이지는 "이 공급사가 무엇을 파는가"에 답합니다. 유스케이스는 "이 작업을 실제로 어떻게
+      하는가"에 답합니다 — 정의, 어떤 소스가 도움이 되고 어떤 소스가 안 되는지, 차트가 포함된 실제 데이터,
+      그리고 각주에 들어가야 할 단서 조항까지.</p>
+    <div class="uc-grid">
+      <a class="tile t-chainalysis" href="usecases/cross-border-flows.html">
+        <h4>크로스보더 자금 흐름</h4>
+        <p>🔒 이 공개판에서는 제한된 콘텐츠입니다.</p>
+      </a>
+      <a class="tile t-chainalysis" href="usecases/stablecoin-composition.html">
+        <h4>스테이블코인 시장 구성</h4>
+        <p>🔒 이 공개판에서는 제한된 콘텐츠입니다.</p>
+      </a>
+      <a class="tile t-chainalysis" href="usecases/illicit-exposure.html">
+        <h4>불법 &amp; 제재 익스포저</h4>
+        <p>🔒 이 공개판에서는 제한된 콘텐츠입니다.</p>
+      </a>
+      <a class="tile t-allium" href="../apps/paper171-box-a/index.html">
+        <h4>Box A 대시보드</h4>
+        <p>🔒 이 공개판에서는 제한된 콘텐츠입니다.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="card" id="research">
+    <div class="kicker">리서치 라우터</div>
+    <h2>데이터 종류가 아니라 연구 질문에서 출발하기</h2>
+    <p class="lede">위 매트릭스는 <em>데이터가 무엇인가</em>로 안내합니다. 이 표는 <em>무엇을 규명하려 하는가</em>로
+      안내하며 — 빠뜨렸을 때 심사자 코멘트에 등장할 단서 조항을 함께 답니다.</p>
+
+    <div class="rq">
+      <div class="q">A국에서 B국으로 얼마만큼의 크립토 가치가 이동했고, 그 회랑은 어떻게 변해왔는가?</div>
+      <div class="a">🔒 이 공개판에서는 제한된 콘텐츠입니다.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">어떤 서비스가 특정 국가의 크립토 활동을 중개하는가 — 중앙화 거래소, DEX, 수탁 지갑?</div>
+      <div class="a">🔒 이 공개판에서는 제한된 콘텐츠입니다.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">스테이블코인 채택이 소수 관할권에 집중되어 있는가, 그리고 리테일인가 기관인가?</div>
+      <div class="a">🔒 이 공개판에서는 제한된 콘텐츠입니다.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">스테이블코인이 실어 나르는 실질 경제활동은 얼마이며, 봇·워시 볼륨과 어떻게 구분하는가?</div>
+      <div class="a">→ <a class="badge b-allium" href="sources/allium.html">Allium</a>의 조정 볼륨 방법론
+        (Visa 공개 대시보드의 근간).</div>
+      <div class="caveat">단서: "조정(adjusted)"은 부분적으로 독자적인 공급사 방법론입니다. 필터링 방식이 다른 두
+        공급사의 수치는 일치하지 않습니다 — 어느 쪽을 왜 썼는지 밝히십시오.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">스테이블코인 보유자는 단기 트레이더인가 장기 예치자인가, 보유는 얼마나 집중되어 있는가?</div>
+      <div class="a">🔒 이 공개판에서는 제한된 콘텐츠입니다.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">스테이블코인 활동 중 제재 대상이나 불법 엔터티와 접촉하는 비중은 얼마인가?</div>
+      <div class="a">🔒 이 공개판에서는 제한된 콘텐츠입니다.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">밸류에이션, NAV, 정책 보고서에 인용할 수 있는 가격은 무엇인가?</div>
+      <div class="a">→ <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a>의 규제 벤치마크
+        (XBX, CD20, CADLI, 방법론 공개); 규제 벤치마크가 없는 롱테일 자산은
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>를 참고값으로 표기해 사용.</div>
+      <div class="caveat">단서: 단일한 "진짜" 크립토 가격은 없습니다 — 공급사마다 집계 방식이 다릅니다.
+        "BTC 가격"이라고 쓰지 말고 벤치마크 이름과 방법론을 명시하십시오.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">DeFi 프로토콜이 경제적으로 지속 가능한가 — 지급액보다 더 벌고 있는가?</div>
+      <div class="a">→ <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>의
+        표준화된 수수료 → 수익 → 토큰 인센티브 → 이익 체계, 1,200+ 프로토콜 간 비교 가능.</div>
+      <div class="caveat">단서: "수익(revenue)"은 GAAP이 아니라 공급사 관행이며 프로젝트마다 정의가 다릅니다.
+        프로토콜 간 비교 전에 프로젝트별 정의를 확인하십시오.</div>
+    </div>
+
+    <div class="rq">
+      <div class="q">중개기관의 말에 의존하지 않고 특정 자금 흐름을 처음부터 끝까지 검증할 수 있는가?</div>
+      <div class="a">→ <a class="badge b-allium" href="sources/allium.html">Allium</a>의 원시·디코딩 테이블 —
+        모든 블록, 트랜잭션, 로그, 트레이스를 SQL로 조회.</div>
+      <div class="caveat">단서: 주소는 가명이고, 비트코인 잔고는 계정 필드가 아니라 미사용 출력(UTXO)에서 도출되며,
+        중앙화 거래소 내부의 활동은 오프체인이라 보이지 않습니다.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    크립토 데이터 카탈로그 · 사실관계는 2026-08-13에 공급사 문서 기준으로 검증 — 가격·커버리지는 자주 바뀌므로 <a href="about.html">소개</a>의 갱신 정책을 참고하세요.
+  </div>
+</footer>
+
+</body>
+</html>

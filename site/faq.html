@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analyst FAQ — Crypto Data Catalog</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<script src="assets/nav.js" data-active="faq" data-lang="en" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Analyst FAQ</h1>
+    <p class="sub">The catalog, navigated by question. Each answer names the dataset(s) that serve it —
+      if your question isn't here, check the <a href="datasets.html" style="color:#cfe3ff">dataset index</a> or see <a href="about.html" style="color:#cfe3ff">About</a>.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card faq">
+
+    <details open>
+      <summary>Can I pull real transaction data for a specific wallet address on Bitcoin or Ethereum?</summary>
+      <div class="a">
+        <p><strong>Yes — this is exactly what the Level 1 blockchain-layer datasets provide.</strong> Both chains are
+        public ledgers: a "wallet id" is a public address, and every transaction it ever sent or received is permanently
+        recorded and retrievable by anyone.</p>
+        <p style="margin-top:8px">Among the five cataloged sources, only <a class="badge b-allium" href="sources/allium.html">Allium</a>
+        offers address-level querying — SQL against raw tables or enriched ones (transfers, balances):</p>
+<pre><span class="cm">-- All ETH transfers touching one address, most recent first</span>
+SELECT block_timestamp, hash, from_address, to_address, value / 1e18 AS eth
+FROM   ethereum.raw.transactions
+WHERE  from_address = lower('0x28c6…d60') OR to_address = lower('0x28c6…d60')
+ORDER  BY block_timestamp DESC;</pre>
+        <p><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> and
+        <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a> aggregate to asset/protocol
+        level; <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a> is market-level — none of them
+        serve per-address queries. For one-off lookups, free block explorers (Etherscan for Ethereum, mempool.space for
+        Bitcoin) also work.</p>
+        <p style="margin-top:8px"><strong>Three caveats before using this in analysis:</strong></p>
+        <ul class="tight">
+          <li><strong>Pseudonymity:</strong> addresses aren't identities — one entity typically controls many addresses. Allium's identity labels and wallet clustering partially bridge this.</li>
+          <li><strong>Bitcoin's UTXO model:</strong> Bitcoin has no account balances; "balance" is derived from unspent transaction outputs, and wallets rotate addresses — so per-address history understates per-entity history.</li>
+          <li><strong>The CEX boundary:</strong> anything inside a centralized exchange is offchain. A deposit to Binance is visible; the internal trades that follow are not. Onchain data shows flows <em>between</em> venues and wallets, not activity inside them.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Can I find out who owns a wallet — map addresses to real-world entities?</summary>
+      <div class="a">Partially. <a class="badge b-allium" href="sources/allium.html">Allium</a> curates identity labels
+        (exchanges, funds, protocol treasuries, sanctioned/hacker addresses) and applies behavioral wallet clustering to
+        group addresses likely controlled by one entity. Coverage is good for institutional actors and sparse for retail. Full deanonymization is not possible from public data alone — and attempting it raises compliance and privacy
+        boundaries your firm's policies likely address.
+        <p style="margin-top:8px">Read clustering as <em>inference</em>: it is a behavioral judgement that gets
+        revised. Vendors recompute it, and a revision silently changes numbers you published last quarter.</p></div>
+    </details>
+
+    <details>
+      <summary>Can I measure how much crypto value moved <em>between countries</em>?</summary>
+      <div class="a"><div class="note restricted"><strong>🔒 Restricted content.</strong> This part is left out of the public edition because it relies on licensed or confidential material.</div></div>
+    </details>
+
+    <details>
+      <summary>Can I compare stablecoin adoption across jurisdictions, or see whether it is retail or institutional?</summary>
+      <div class="a"><div class="note restricted"><strong>🔒 Restricted content.</strong> This part is left out of the public edition because it relies on licensed or confidential material.</div></div>
+    </details>
+
+    <details>
+      <summary>What share of stablecoin activity touches sanctioned or illicit entities?</summary>
+      <div class="a"><div class="note restricted"><strong>🔒 Restricted content.</strong> This part is left out of the public edition because it relies on licensed or confidential material.</div></div>
+    </details>
+
+    <details>
+      <summary>Which price can I defensibly cite in a valuation, NAV, or audit report?</summary>
+      <div class="a"><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a> — its FCA-regulated
+        benchmarks (XBX for Bitcoin, CD20 for large-cap, CADLI for aggregate feeds) have published methodologies and
+        already underpin ETFs, ICE futures, and OTC settlement. For long-tail assets with no regulated benchmark, use
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> aggregated prices, clearly flagged as
+        indicative.</div>
+    </details>
+
+    <details>
+      <summary>Can I get intraday or tick-level history for backtesting?</summary>
+      <div class="a"><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a> is the primary source:
+        tick trades and minute/hour/day OHLCV back to 2010 across 300+ venues.
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> caps at hourly (5-minutely on
+        Enterprise, ~10 days back) — fine for daily-frequency strategies, not microstructure.
+        <a class="badge b-allium" href="sources/allium.html">Allium</a> gives per-block (~12s on Ethereum) granularity
+        for onchain DEX markets.</div>
+    </details>
+
+    <details>
+      <summary>How do I read a protocol's "income statement" — is Uniswap actually profitable?</summary>
+      <div class="a"><a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a> — standardized
+        fees → supply-side fees → revenue → token incentives → earnings, plus P/S and P/F multiples, comparable across
+        1,200+ protocols. Read the per-project metric definitions before citing: "revenue" is a vendor convention,
+        not GAAP, and token incentives treated as expense materially change the earnings picture.</div>
+    </details>
+
+    <details>
+      <summary>Can I measure real stablecoin payment activity, excluding bot/wash volume?</summary>
+      <div class="a"><a class="badge b-allium" href="sources/allium.html">Allium</a> — its stablecoin vertical powers
+        Visa's public Onchain Analytics dashboard with an "adjusted volume" methodology filtering inorganic activity
+        (June 2026: $1.79T adjusted monthly volume vs. a far larger raw figure).
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> covers stablecoin market caps and peg
+        deviations for the asset-level view.</div>
+    </details>
+
+    <details>
+      <summary>Can I monitor exchange reserves or large-holder ("whale") movements?</summary>
+      <div class="a"><a class="badge b-allium" href="sources/allium.html">Allium</a> — balance tables joined with
+        identity labels give exchange/entity holdings over time, and Datastreams can alert on large transfers within
+        ~1–3 seconds of block confirmation. Remember the CEX caveat: onchain reserve wallets are visible, internal
+        ledgers are not.</div>
+    </details>
+
+    <details>
+      <summary>How fresh is each source?</summary>
+      <div class="a">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Source</th><th>Freshness</th></tr></thead>
+          <tbody>
+            <tr><td><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a></td><td>Real-time WebSocket ticks; CD20 index recalculates ~5s</td></tr>
+            <tr><td><a class="badge b-allium" href="sources/allium.html">Allium</a></td><td>Streams ~1–3s after block confirmation; batch analytics tables ~1h</td></tr>
+            <tr><td><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a></td><td>~30–60s cache on REST; WebSocket on paid plans</td></tr>
+            <tr><td><a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a></td><td>Daily fundamentals refresh</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>What can I use today without a paid contract?</summary>
+      <div class="a"><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>'s demo tier (10k calls/mo,
+        attribution required) and <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>'s
+        free web app + Google Sheets/Excel plugin (full historical data, CSV export).
+        <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a> has had no free tier since May 2026;
+        <a class="badge b-allium" href="sources/allium.html">Allium</a> offers a small trial (100 Explorer Units).</div>
+    </details>
+
+    <details>
+      <summary>Why do prices differ between sources for the same asset at the same time?</summary>
+      <div class="a">Because there is no single "the price" in crypto — hundreds of venues trade the same asset
+        simultaneously. Aggregators compute different volume-weighted averages over different venue sets
+        (<a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>'s global average vs.
+        <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>'s liquidity-weighted CADLI/XBX with outlier
+        exclusion), and caching windows differ. For consistency in a report, pick one methodology and cite it.</div>
+    </details>
+
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="index.html">Home</a> · <a href="datasets.html">Dataset index</a></div>
+</footer>
+
+</body>
+</html>

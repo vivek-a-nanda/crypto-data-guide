@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinGecko — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<script src="../../assets/nav.js" data-active="coingecko" data-lang="ko" data-root="../"></script>
+
+<header class="hero h-coingecko">
+  <div class="hero-inner">
+    <h1>CoinGecko</h1>
+    <p class="sub">최대 규모의 독립 크립토 데이터 어그리게이터 — 약 1만 7천–1만 8천 자산의 광범위한 시장 데이터와
+      GeckoTerminal 기반 온체인 DEX 데이터. 주력 계층: <strong>레벨 3 (자산)</strong> &amp; <strong>레벨 4 (시장)</strong>.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">개요</div>
+    <h2>어떤 회사인가</h2>
+    <p class="lede">2014년 싱가포르 설립. CoinMarketCap(바이낸스 소유)과 달리 거래소 소유가 아닌 독립 회사입니다.
+      거래소 신뢰 점수를 반영한 거래량 가중 평균 가격을 산출하며, 커버리지는 중앙화 거래소, 파생상품, NFT, 그리고
+      통합된 GeckoTerminal을 통한 200+ 네트워크의 온체인 DEX 데이터에 이릅니다. Bloomberg, WSJ, CNBC가 인용하며
+      월 약 100억 건의 API 콜을 처리합니다.</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="k">자산</div><div class="v">약 17,000–18,000+</div></div>
+      <div class="fact"><div class="k">거래소</div><div class="v">약 1,000+ CEX · 온체인 1,800+ DEX</div></div>
+      <div class="fact"><div class="k">히스토리</div><div class="v">일별 2013년, 시간별 2018년부터 (유료)</div></div>
+      <div class="fact"><div class="k">갱신</div><div class="v">약 30–60초 캐시; 유료 플랜은 WebSocket</div></div>
+      <div class="fact"><div class="k">접근</div><div class="v">REST v3, demo/pro API 키</div></div>
+      <div class="fact"><div class="k">가격</div><div class="v">무료 데모 → 월 $35–$499 → 엔터프라이즈</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">커버리지</div>
+    <h2>얻을 수 있는 데이터</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>분류</th><th>내용</th><th>계층 레벨</th></tr></thead>
+        <tbody>
+          <tr><td><strong>시장 스냅샷</strong></td><td>가격, 시총, FDV, 거래량, 공급량, ATH/ATL, 기간별 등락률, 600+ 섹터 카테고리</td><td><span class="badge b-level">L3</span></td></tr>
+          <tr><td><strong>히스토리 시계열</strong></td><td>market_chart(가격/시총/거래량), OHLC 캔들; 깊이는 플랜별: 무료 1년 → Analyst+ 2013년부터 전체 → Enterprise 5분봉</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>거래소</strong></td><td>거래량(BTC 환산), 신뢰 점수 포함 페어별 티커, 거래량 차트</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>파생상품</strong></td><td>무기한/선물 티커, 미결제약정, 파생 거래소 데이터</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>온체인 DEX (GeckoTerminal)</strong></td><td>200+ 네트워크, 1,800+ DEX: 풀, 토큰, 풀 OHLCV, 체결, 메가필터</td><td><span class="badge b-level">L2</span></td></tr>
+          <tr><td><strong>매크로 / 기타</strong></td><td>글로벌 시장 통계, DeFi TVL, 스테이블코인 카테고리 시총, NFT 바닥가, 트렌딩, 환율</td><td><span class="badge b-level">L3–L5</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">접근 &amp; 구조</div>
+    <h2>API 구조</h2>
+    <ul class="tight">
+      <li>데모 베이스: <code class="inline">https://api.coingecko.com/api/v3</code> (헤더 <code class="inline">x-cg-demo-api-key</code>)</li>
+      <li>유료 베이스: <code class="inline">https://pro-api.coingecko.com/api/v3</code> (헤더 <code class="inline">x-cg-pro-api-key</code>)</li>
+      <li>단순 크레딧 모델: 1 콜 = 1 크레딧 (페이로드 크기 무관); 레이트 리밋은 플랜별 분당 100–500콜</li>
+      <li>핵심 엔드포인트: <code class="inline">/simple/price</code>, <code class="inline">/coins/markets</code>, <code class="inline">/coins/{id}/market_chart</code>, <code class="inline">/coins/{id}/ohlc</code>, <code class="inline">/exchanges</code>, <code class="inline">/derivatives</code>, <code class="inline">/global</code>, <code class="inline">/onchain/…</code></li>
+    </ul>
+
+    <h3>샘플: 시장 스냅샷 + 30일 히스토리</h3>
+<pre><span class="cm"># 상위 코인 스냅샷</span>
+GET /coins/markets?vs_currency=usd&amp;order=market_cap_desc&amp;per_page=2
+
+[{ "id": "bitcoin", "symbol": "btc", "current_price": 77671,
+   "market_cap": 1555886872303, "market_cap_rank": 1,
+   "total_volume": 33235034316, "circulating_supply": 20030493,
+   "price_change_percentage_24h": -0.95, "ath": 126080 }, … ]
+
+<span class="cm"># 30일 시계열 — 해상도 자동: 1일 이하 5분봉, 2–90일 시간봉, 90일 초과 일봉</span>
+GET /coins/bitcoin/market_chart?vs_currency=usd&amp;days=30
+
+{ "prices":        [[1779027899041, 77953.83], …],   <span class="cm">// [unix_ms, 값]</span>
+  "market_caps":   [[1779027899041, 1561492954387], …],
+  "total_volumes": [[1779027899041, 33450938764], …] }</pre>
+    <p style="font-size:0.88rem">정적 샘플 파일: <a href="../../samples/coingecko_markets.json">samples/coingecko_markets.json</a> ·
+      <a href="../../samples/coingecko_market_chart.json">samples/coingecko_market_chart.json</a></p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">평가</div>
+    <h2>애널리스트 관점의 강점과 한계</h2>
+    <div class="two-col">
+      <div>
+        <div class="pro-title">강점</div>
+        <ul class="tight">
+          <li>하나의 API로 가장 넓은 롱테일 커버리지 — CEX + 파생 + NFT + 온체인 DEX.</li>
+          <li>깊은 일별 히스토리(2013년까지)로 백테스트 가능; 프로토타이핑용 무료 티어(월 1만 콜) 넉넉.</li>
+          <li>독립적이고 널리 인용됨; 신뢰 점수로 워시 트레이딩 왜곡 완화.</li>
+          <li>단순하고 예측 가능한 크레딧 요금제.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="con-title">한계</div>
+        <ul class="tight">
+          <li>틱 데이터·오더북 뎁스 없음; 30–60초 캐시 — 참고용 가격이지 체결용 가격은 아님.</li>
+          <li>히스토리와 주요 엔드포인트가 플랜에 강하게 종속(공급량 히스토리는 Enterprise 전용).</li>
+          <li>집계 평균이지 체결 가능한 호가가 아님; 방법론 변경이 시계열 연속성에 영향 가능.</li>
+          <li>2025년 중 티어 이름 개편(Pro → Basic/Lite) — 조달 시점에 재확인; 데모 티어는 출처 표기 필요.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>플랜 (약, 2025–26):</strong> Demo 무료 (월 1만 크레딧) · Basic 월 $35 (10만) ·
+      Analyst 월 $129 (50만, 전체 히스토리) · Lite 월 $499 (200만) · Enterprise 협의 (5분봉, SLA).</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">참고 자료</div>
+    <h2>출처</h2>
+    <ul class="tight">
+      <li>docs.coingecko.com — API 레퍼런스 &amp; 엔드포인트 개요</li>
+      <li>coingecko.com/en/api/pricing — 플랜 비교</li>
+      <li>coingecko.com/en/about — 커버리지 수치</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">사실관계 검증일: 2026-08-13.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="../index.html">홈</a> · <a href="../datasets.html">데이터셋 인덱스</a></div>
+</footer>
+
+</body>
+</html>

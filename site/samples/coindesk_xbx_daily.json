@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "source": "CoinDesk Data",
+    "endpoint": "GET https://data-api.coindesk.com/index/cc/v1/historical/days?market=sda&instrument=XBX-USD&limit=2&groups=OHLC,VOLUME",
+    "note": "Invented values; only the structure follows the vendor's documentation. OPEN equals prior candle CLOSE (linked-candle convention).",
+    "captured": "2026-08-13"
+  },
+  "Data": [
+    {
+      "UNIT": "DAY",
+      "TIMESTAMP": 1733616000,
+      "OPEN": 50000.0,
+      "HIGH": 50500.0,
+      "LOW": 49800.0,
+      "CLOSE": 50200.0,
+      "VOLUME": 18000.0,
+      "QUOTE_VOLUME": 903000000.0
+    },
+    {
+      "UNIT": "DAY",
+      "TIMESTAMP": 1733702400,
+      "OPEN": 50200.0,
+      "HIGH": 50900.0,
+      "LOW": 49500.0,
+      "CLOSE": 50600.0,
+      "VOLUME": 20000.0,
+      "QUOTE_VOLUME": 1004000000.0
+    }
+  ],
+  "Err": {}
+}

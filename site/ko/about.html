@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>소개 — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="about" data-lang="ko" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>이 카탈로그에 대하여</h1>
+    <p class="sub">목적, 거버넌스, 그리고 사실관계를 최신으로 유지하는 방법.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">목적</div>
+    <h2>무엇을 위한 카탈로그인가</h2>
+    <p class="lede">크립토 리서치를 수행하는 금융 애널리스트를 위한 데이터 카탈로그입니다. 세 가지 질문에 답합니다:
+      <em>어떤 데이터가 있는가</em>(데이터셋 인덱스), <em>어디서 오는가</em>(블록→거래 계층 구조와 다섯 소스 프로필),
+      <em>어떻게 해석해야 하는가</em>(학습 센터와 FAQ). 서로 보완하도록 선정한 다섯 소스를 문서화합니다 —
+      CoinDesk Data(규제 시장 벤치마크), CoinGecko(광범위 집계), Token Terminal(재무 펀더멘털),
+      Allium(원시 온체인 심층 데이터), Chainalysis(귀속된 크로스보더 흐름).</p>
+    <p class="lede" style="margin-top:12px">소스 위에 또 하나의 진입점이 있습니다:
+      <a href="usecases/cross-border-flows.html">유스케이스</a>입니다. 소스가 "이 공급사가 무엇을 파는가"에
+      답한다면, 유스케이스는 "이 작업을 실제로 어떻게 하는가"에 답합니다. 유스케이스는 이 공개판에서 🔒 제한되어 있습니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">거버넌스</div>
+    <h2>사실관계 관리</h2>
+    <ul class="tight">
+      <li><strong>검증일:</strong> 커버리지 수치, 가격, 레이트 리밋 등의 사실은 2026-08-13에 공급사 문서와 공개 페이지로 확인했습니다. <a href="prices.html">가격</a> 페이지의 요금표는 2026-08-19에 재확인했습니다.</li>
+      <li><strong>변동 가능성:</strong> 여러 공급사가 2025–26년에 플랜이나 제품을 변경했습니다. 수치에 의존하기 전에 공급사 페이지를 확인하십시오.</li>
+      <li><strong>샘플:</strong> <code class="inline">samples/</code>의 파일은 각 공급사 데이터의 형태를 보여줍니다. 문서에 기반한 예시이며 실시간 시세가 아닙니다.</li>
+      <li><strong>제한된 부분:</strong> 🔒 표시가 있는 페이지와 문단은 라이선스가 있거나 기밀인 자료에 근거하므로 이 공개판에서 제외했습니다.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="kicker">범위</div>
+    <h2>향후 계획</h2>
+    <ul class="tight">
+      <li><strong>신규 소스</strong> 후보(향후 버전): Glassnode / Nansen(온체인 인텔리전스), Kaiko(기관용 시장 데이터), Dune(커뮤니티 SQL 분석), DefiLlama(오픈 TVL).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="kicker">제작 정보</div>
+    <h2>어떻게 만들어졌나</h2>
+    <p class="lede">빌드 과정과 백엔드가 없는 정적 HTML/CSS/JS입니다. 영어판과 한국어판은 상단 내비게이션의
+      EN | 한국어 토글로 전환합니다.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="index.html">홈</a></div>
+</footer>
+
+</body>
+</html>

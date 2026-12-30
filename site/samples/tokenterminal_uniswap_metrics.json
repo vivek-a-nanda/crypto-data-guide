@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "source": "Token Terminal",
+    "endpoint": "GET https://api.tokenterminal.com/v2/projects/uniswap/metrics?metric_ids=fees,revenue&chain_ids=ethereum,base&start=2024-01-30&end=2024-01-31",
+    "note": "Static illustrative capture; structure per official docs, values illustrative. Partial-success model: valid series in data, invalid params reported in errors.",
+    "captured": "2026-08-13"
+  },
+  "data": [
+    {
+      "timestamp": "2024-01-31",
+      "project_id": "uniswap",
+      "project_name": "Uniswap",
+      "chain": "ethereum",
+      "fees": 1500000,
+      "revenue": 450000
+    },
+    {
+      "timestamp": "2024-01-31",
+      "project_id": "uniswap",
+      "project_name": "Uniswap",
+      "chain": "base",
+      "fees": 210000,
+      "revenue": 63000
+    },
+    {
+      "timestamp": "2024-01-30",
+      "project_id": "uniswap",
+      "project_name": "Uniswap",
+      "chain": "ethereum",
+      "fees": 1421500,
+      "revenue": 426450
+    }
+  ],
+  "errors": []
+}

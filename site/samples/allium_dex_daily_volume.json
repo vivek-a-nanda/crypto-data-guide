@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "source": "Allium",
+    "query": "SELECT date(block_timestamp) AS date, count(*) AS num_trades, count(DISTINCT transaction_from_address) AS distinct_traders, sum(usd_amount) AS total_usd_volume FROM ethereum.dex.trades WHERE block_timestamp >= current_timestamp - INTERVAL '30 days' GROUP BY 1 ORDER BY 1 DESC",
+    "note": "Static illustrative capture; structure matches Allium Explorer results for ethereum.dex.trades, values illustrative.",
+    "captured": "2026-08-13"
+  },
+  "data": [
+    { "date": "2026-08-12", "num_trades": 412318, "distinct_traders": 98204, "total_usd_volume": 2141530882.14 },
+    { "date": "2026-08-11", "num_trades": 389552, "distinct_traders": 91877, "total_usd_volume": 1876204113.02 },
+    { "date": "2026-08-10", "num_trades": 401207, "distinct_traders": 95110, "total_usd_volume": 2003991745.60 }
+  ]
+}

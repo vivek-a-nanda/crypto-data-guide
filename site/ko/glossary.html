@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>용어집 — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="glossary" data-lang="ko" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>용어집</h1>
+    <p class="sub">이 카탈로그가 본문에서 따로 설명하지 않고 쓰는 모든 용어 — 시장 데이터 전문용어, 지수 이름,
+      규제기관, 크립토 개념, 데이터 전송 기술. 크립토 배경지식이 없는 금융 애널리스트를 기준으로 썼습니다.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="filters">
+      <div>
+        <label for="g-search">용어 검색</label>
+        <input type="text" id="g-search" placeholder="예: OHLCV, XBX, 가스…" oninput="filterGlossary()">
+      </div>
+      <div class="count" id="g-count"></div>
+    </div>
+
+    <h3>시장 &amp; 거래 데이터</h3>
+    <dl class="glossary">
+      <dt>OHLCV</dt>
+      <dd>시가(Open)·고가(High)·저가(Low)·종가(Close)·거래량(Volume) — 하루·1시간·1분 같은 한 기간의 거래를 다섯
+        숫자로 요약한 "캔들". 예: 하루 기준 시가 $78,410 / 고가 $79,105 / 저가 $76,982 / 종가 $77,671 / 거래량
+        24,318 BTC. 가격 차트와 백테스트의 표준 입력.</dd>
+      <dt>틱 (Tick)</dt>
+      <dd>개별 체결 한 건: 시각, 가격, 수량, 방향. 가장 미세한 시장 데이터로, 수천 건의 틱이 모여 하나의 OHLCV
+        캔들이 됩니다.</dd>
+      <dt>오더북 / L2 뎁스 (Order book)</dt>
+      <dd>거래소에 걸려 있는 매수 주문(bid)과 매도 주문(ask)의 실시간 목록. "레벨 2(L2)"는 각 가격대의 수량까지
+        보인다는 뜻 — 유동성과 예상 슬리피지 측정에 사용.</dd>
+      <dt>스프레드 (Spread)</dt>
+      <dd>최우선 매수가와 최우선 매도가의 차이. 좁을수록 유동성이 좋고 거래 비용이 낮은 시장.</dd>
+      <dt>VWAP</dt>
+      <dd>거래량 가중 평균 가격 — 큰 거래에 더 큰 가중치를 주는 평균. 크립토 어그리게이터들은 여러 거래소에 VWAP
+        방식을 적용해 하나의 대표 가격을 산출합니다.</dd>
+      <dt>지수 (가격 지수, Index)</dt>
+      <dd>공개된 규칙(어떤 거래소를, 어떻게 가중하고, 이상치를 어떻게 제거하는지)에 따라 여러 거래소를 결합해
+        계산한 기준 가격. 단일 거래소 가격에 권위가 없다는 문제를 해결합니다.</dd>
+      <dt>무기한 선물 (Perpetual futures, "perp")</dt>
+      <dd>크립토의 지배적 파생상품: 만기가 없는 선물로, 주기적 펀딩 지급을 통해 현물 가격에 연동됩니다. 크립토
+        거래량 대부분은 현물이 아닌 무기한 선물에서 나옵니다.</dd>
+      <dt>펀딩레이트 (Funding rate)</dt>
+      <dd>무기한 선물 가격을 현물 근처에 붙잡아 두기 위해 롱과 숏 보유자 사이에 오가는 주기적 지급액. 양(+)의
+        펀딩이 지속되면 롱 쏠림 — 포지셔닝 신호.</dd>
+      <dt>미결제약정 (Open interest)</dt>
+      <dd>현재 열려 있는 파생상품 계약의 총 가치. 가격 상승과 함께 늘어나면 신규 자금 유입 — 고전적 포지셔닝
+        지표.</dd>
+      <dt>시가총액 (Market cap)</dt>
+      <dd>유통 공급량 × 가격. 대표적 규모 지표지만 공급량 상당분이 잠겨 있거나 분실된 경우 왜곡됩니다.</dd>
+      <dt>FDV (완전희석 밸류에이션)</dt>
+      <dd>최대 가능 공급량 × 가격. FDV와 시총의 큰 격차는 향후 토큰 해제가 보유자를 희석할 수 있다는 경고 —
+        미베스팅 주식 오버행과 유사.</dd>
+      <dt>워시 트레이딩 (Wash trading)</dt>
+      <dd>자기 자신(또는 봇)과 거래해 거래량을 부풀리는 행위. 비규제 거래소에 만연 — "조정 볼륨" 지표와 거래소
+        신뢰 점수가 존재하는 이유.</dd>
+    </dl>
+
+    <h3>지수, 기관 &amp; 규제</h3>
+    <dl class="glossary">
+      <dt>XBX</dt>
+      <dd>CoinDesk 비트코인 가격 지수 — 유동성 있는 복수 거래소에서 계산되는 비트코인의 USD 기준가로 2014년부터
+        운영. ETF 평가와 OTC 정산에 사용 — NAV에 인용할 수 있는 종류의 가격.</dd>
+      <dt>CD20</dt>
+      <dd>CoinDesk 20 — 유동성 있는 대형 크립토 자산 20개로 구성된 투자 가능 지수("크립토판 S&amp;P"), 가중치 상한
+        적용, 약 5초마다 재계산. 선물로도 거래됩니다.</dd>
+      <dt>CADLI</dt>
+      <dd>CoinDesk의 대표 집계 가격 피드: 300+ 거래소에 대한 24시간 거래량 가중 평균 + 이상치 제거, 수천 개 자산
+        커버. 방법론이 PDF로 공개되어 감사 가능합니다.</dd>
+      <dt>FCA</dt>
+      <dd>영국 금융행위감독청(Financial Conduct Authority). CoinDesk Data의 지수 사업은 FCA 규제 벤치마크
+        관리기관입니다 — 전통 금융 벤치마크와 같은 거버넌스 기준을 충족한다는 의미.</dd>
+      <dt>벤치마크 관리기관 (Benchmark administrator)</dt>
+      <dd>방법론·거버넌스·이해상충 규칙 아래 기준 금리/가격을 산출·공표하는 규제 기관(LIBOR 후속 지표들과 같은
+        체계). 가격이 감사를 통과해야 할 때 중요합니다.</dd>
+      <dt>NAV (순자산가치)</dt>
+      <dd>펀드의 주당 가치. 크립토 ETF는 기준 지수(예: XBX)에 대해 NAV를 계산합니다 — 규제 지수가 중요한 이유.</dd>
+      <dt>ETF (상장지수펀드)</dt>
+      <dd>미국 현물 비트코인 ETF(2024년 1월)와 이더리움 ETF(2024년 7월) 덕분에 일반 증권 계좌로 크립토 익스포저를
+        가질 수 있게 되었습니다.</dd>
+      <dt>AUM (운용자산)</dt>
+      <dd>Assets Under Management. 크립토 보도에서는 TVL이나 스테이블코인 시총에도 느슨하게 쓰입니다.</dd>
+      <dt>OTC (장외거래)</dt>
+      <dd>거래소가 아닌 당사자 간 직접 협상으로 체결되는 대형 거래 — 보통 기준 지수 가격으로 정산합니다.</dd>
+      <dt>GENIUS Act</dt>
+      <dd>2025년 7월 서명된 미국 연방 스테이블코인 법: 발행사는 100% 유동자산(현금/미 단기국채) 준비금을 보유하고
+        규제받는 기관이어야 합니다. 스테이블코인이 투자 가능한 결제 인프라가 된 배경.</dd>
+      <dt>MiCA</dt>
+      <dd>Markets in Crypto-Assets — 2024년 발효된 EU의 포괄적 크립토 규제로, 유럽의 발행사·거래소·스테이블코인을
+        규율합니다.</dd>
+      <dt>SOC 1 / SOC 2</dt>
+      <dd>공급사 내부통제(재무보고 / 보안·가용성)에 대한 독립 감사 보고서. 규제 대상 업무에 쓸 데이터를 조달할 때의
+        실사 체크 항목.</dd>
+      <dt>SLA (서비스 수준 협약)</dt>
+      <dd>가동률·지원에 대한 계약상 보증(예: "가동률 99.9%"). 엔터프라이즈 데이터 상품과 무보증 무료 API를 가르는
+        기준.</dd>
+    </dl>
+
+    <h3>크립토 개념</h3>
+    <dl class="glossary">
+      <dt>블록체인 / 블록 (Blockchain / block)</dt>
+      <dd>다수의 컴퓨터가 유지하는 공개 추가 전용 원장. 거래는 일정 간격(비트코인 약 10분, 이더리움 약 12초)으로
+        블록에 묶이며, 블록의 순서가 원장의 타임라인입니다.</dd>
+      <dt>합의 (작업증명 / 지분증명, PoW / PoS)</dt>
+      <dd>중앙 운영자 없이 다음 블록에 합의하는 방법: PoW(비트코인)는 연산력("채굴자"), PoS(이더리움)는 예치 자본
+        ("밸리데이터")을 사용합니다.</dd>
+      <dt>가스 (Gas)</dt>
+      <dd>이더리움 계열 체인의 연산 수수료(수수료 = 사용 가스 × 가스 가격). 혼잡할수록 상승 — 블록 공간 수요의
+        실시간 지표.</dd>
+      <dt>지갑 / 주소 (Wallet / address)</dt>
+      <dd>주소는 자산을 보유·전송할 수 있는 공개 식별자(예: 0x28c6…1d60)이고, "지갑"은 그 개인키를 보관하는
+        소프트웨어. 주소는 공개되지만 이름은 없으며(익명성), 한 엔터티가 보통 여러 주소를 통제합니다.</dd>
+      <dt>클러스터링 / 루트 주소(root address)</dt>
+      <dd>행태적 증거상 한 주체가 통제한다고 판단되는 다수의 주소를 하나로 묶어, 주소 단위가 아니라
+        <em>엔터티</em> 단위로 활동을 측정하는 기법. 그 묶음을 "루트 주소"로 식별합니다. 이는 증명이 아니라
+        추론이며, 클러스터링이 갱신되면 어제의 수치가 바뀔 수 있습니다.</dd>
+      <dt>엔터티 귀속(attribution) / 엔터티 카테고리</dt>
+      <dd>클러스터에 실제 이름(예: Coinbase)과 유형 — 거래소, DEX, 수탁 지갑, 대출, 믹싱, 랜섬웨어, 제재 대상 —
+        을 부여하는 것. 공급사마다 독자 분류 체계를 운영하며, 기관에 대한 커버리지는
+        높고 개인에 대해서는 낮습니다.</dd>
+      <dt>직접(direct) 대 간접(indirect) 익스포저</dt>
+      <dd>엔터티 간 흐름을 재는 두 가지 방식. <strong>직접</strong> = 중간 경유 없이 전송된 자금(1홉).
+        <strong>간접</strong> = 동일 자금을 1개 이상의 중간 클러스터를 거쳐 추적하되 처음 만나는 서비스에서 중단하며
+        (서비스 내부 흐름은 관측 불가), 시간순으로 일관된 경로를 요구합니다. 하나의 흐름을 보는 두 관점이므로
+        <strong>절대 합산하지 마십시오</strong>.</dd>
+      <dt>순흐름(net flow, 도착지 기준)</dt>
+      <dd>출발지 기준으로 도착지로의 유입에서 도착지로부터의 유출을 뺀 값. 양수 = 도착지가 순수취국.
+        음수를 해석하기 전에 부호 규약을 확인하십시오.</dd>
+      <dt>지리적 귀속(geographic attribution)</dt>
+      <dd>온체인 활동을 국가에 배분하는 것. 블록체인에는 위치 정보가 없으므로 추정값이며, 통상 서비스의 활동을
+        국가별 웹 트래픽 점유율로 가중해 산출합니다. 측정이 아니라 귀속으로 다루고, 방법론을 함께 표기하십시오.</dd>
+      <dt>크로스보더 회랑(corridor)</dt>
+      <dd>방향성을 가진 국가쌍(예: 미국 → 나이지리아)을 하나의 분석 단위로 보는 개념으로, 송금 경제학에서 빌려온
+        틀입니다. 회랑 데이터가 온체인 이체를 자본이동 문제로 바꿔 놓습니다.</dd>
+      <dt>UTXO</dt>
+      <dd>미사용 트랜잭션 출력 — 비트코인의 회계 모델. 계좌 잔고가 따로 없고, 지갑의 잔고는 사용할 수 있는 미사용
+        출력의 합이며, 지갑은 주소를 계속 바꿉니다.</dd>
+      <dt>스마트 컨트랙트 (Smart contract)</dt>
+      <dd>블록체인에 배포되어 자동으로 실행되는 프로그램 — 토큰과 DeFi의 기본 구성 요소.</dd>
+      <dt>ERC-20</dt>
+      <dd>이더리움의 대체가능 토큰 표준 인터페이스. USDC, UNI 등 수천 개 토큰이 ERC-20이며, 이 표준 덕에 어떤
+        지갑·거래소든 이들을 동일하게 다룰 수 있습니다.</dd>
+      <dt>DeFi (탈중앙화 금융)</dt>
+      <dd>거래·대출·파생 같은 금융 서비스를 회사가 아닌 스마트 컨트랙트로 구현한 것.</dd>
+      <dt>TVL (총 예치 가치)</dt>
+      <dd>프로토콜이나 체인에 예치된 자산의 달러 가치. DeFi의 표준 규모 지표로 AUM과 유사하나 토큰 가격 변동에
+        민감.</dd>
+      <dt>CEX / DEX</dt>
+      <dd>중앙화 거래소(Coinbase, Binance): 고객 자산을 수탁하고 오더북을 운영하는 회사. 탈중앙화 거래소(Uniswap):
+        비수탁 스마트 컨트랙트, 주로 AMM 기반.</dd>
+      <dt>AMM / 유동성 풀</dt>
+      <dd>자동화 마켓 메이커 — DEX가 매수·매도를 매칭하는 대신 예치된 토큰 쌍의 풀에 대해 공식(예: x·y=k)으로
+        가격을 산출하는 방식. 예치자는 수수료를 얻습니다.</dd>
+      <dt>스테이블코인 / 페그 (Stablecoin / peg)</dt>
+      <dd>법정화폐 1단위 가치를 유지하도록 설계된 토큰(USDT, USDC ≈ $1.00)으로 현금·국채가 담보. "페그"는 그 $1.00
+        목표이며, 이탈은 리스크 이벤트입니다.</dd>
+      <dt>L1 / L2</dt>
+      <dd>레이어 1 = 기반 블록체인(비트코인, 이더리움, 솔라나). 레이어 2 = 거래를 묶어 L1에 정산하는 네트워크
+        (Arbitrum, Base)로 비용을 낮춥니다.</dd>
+      <dt>스테이킹 (Staking)</dt>
+      <dd>PoS 체인의 네이티브 토큰을 예치해 네트워크 검증을 돕고 수익률(ETH 약 3%)을 받는 것 — 크립토의 자체
+        무위험 수익률에 가장 가까운 개념.</dd>
+      <dt>오라클 (Oracle)</dt>
+      <dd>가격 같은 외부 데이터를 스마트 컨트랙트에 공급하는 서비스(예: Chainlink). 핵심 의존성이며 조작 시 주요
+        공격 벡터.</dd>
+      <dt>브리지 / 랩드 자산 (Bridge / wrapped asset)</dt>
+      <dd>체인 간 자산 이동 인프라. 보통 원본을 잠그고 "랩드" 사본을 발행(WBTC = 이더리움에서 쓰는 비트코인).
+        역사적으로 크립토에서 가장 많이 해킹된 구성 요소.</dd>
+      <dt>NFT</dt>
+      <dd>대체 불가능 토큰 — 서로 교환 가능한 단위가 아니라 고유한 하나의 대상을 표현하는 토큰.</dd>
+      <dt>온체인 / 오프체인 (Onchain / offchain)</dt>
+      <dd>온체인: 공개 원장에 기록되어 완전히 감사 가능. 오프체인: 그 밖 — 특히 중앙화 거래소 내부의 모든 것.
+        바이낸스 입금은 온체인이지만 그 이후의 내부 체결은 아닙니다.</dd>
+      <dt>RWA 토큰화</dt>
+      <dd>국채, MMF, 크레딧 같은 전통 자산을 표현하는 블록체인 토큰 발행 — 24/7 이전과 온체인 담보 활용 가능
+        (예: BlackRock의 BUIDL 펀드).</dd>
+      <dt>고래 (Whale)</dt>
+      <dd>시장을 움직일 수 있는 초대형 보유자를 가리키는 속어 — 잔고·전송 데이터로 온체인 추적 가능.</dd>
+    </dl>
+
+    <h3>데이터 접근 &amp; 전송</h3>
+    <dl class="glossary">
+      <dt>REST API</dt>
+      <dd>웹으로 데이터를 요청하는 표준 방식: URL("엔드포인트")을 호출하면 구조화된 데이터가 돌아옵니다. 이
+        카탈로그의 "GET /coins/markets"가 REST 호출입니다.</dd>
+      <dt>WebSocket</dt>
+      <dd>서버가 실시간으로 업데이트(각 체결, 각 지수 틱)를 밀어주는 상시 연결 — REST 폴링이 너무 느릴 때
+        사용합니다.</dd>
+      <dt>JSON</dt>
+      <dd>API가 데이터를 돌려주는 텍스트 형식 — 중괄호 안에 라벨과 값이 중첩된 구조. 이 카탈로그의 모든 샘플
+        응답이 JSON입니다.</dd>
+      <dt>API 키 / 레이트 리밋 (API key / rate limit)</dt>
+      <dd>구독을 식별하는 자격 증명과, 분당·월당 허용 호출 수 상한. 각 소스 페이지의 "접근" 섹션에 모두
+        표기되어 있습니다.</dd>
+      <dt>SQL</dt>
+      <dd>표준 데이터베이스 질의 언어. Allium은 블록체인 데이터를 SQL 테이블
+        (예: <code class="inline">ethereum.dex.trades</code>)로 제공해, 애널리스트가 일반 웨어하우스처럼 체인을
+        조회할 수 있습니다.</dd>
+      <dt>데이터 웨어하우스 / 데이터셰어</dt>
+      <dd>공급사가 테이블을 회사 환경으로 직접 전달할 수 있는 클라우드 데이터베이스(Snowflake, BigQuery,
+        Databricks) — API 연동 없이 데이터 수령.</dd>
+      <dt>스트리밍 (Kafka / Pub/Sub)</dt>
+      <dd>스냅샷을 요청하는 대신 이벤트(새 블록, 이체, 체결)를 연속적으로 소비하는 메시지 큐 기술 — Allium
+        Datastreams가 약 1–3초 지연을 내는 방식.</dd>
+    </dl>
+
+    <p style="font-size:0.82rem; color:var(--ink-faint); margin-top:18px">크립토 기초 개념은
+      <a href="learn.html">학습 센터</a>에서 맥락과 함께도 설명됩니다. 없는 용어가 있다면
+      <a href="about.html">소개</a> 페이지의 절차로 알려주세요.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="index.html">홈</a> · <a href="datasets.html">데이터셋 인덱스</a></div>
+</footer>
+
+<script>
+function filterGlossary() {
+  var q = document.getElementById("g-search").value.trim().toLowerCase();
+  var shown = 0, total = 0;
+  document.querySelectorAll("dl.glossary dt").forEach(function (dt) {
+    var dd = dt.nextElementSibling;
+    var hit = !q || (dt.textContent + " " + dd.textContent).toLowerCase().indexOf(q) !== -1;
+    dt.style.display = hit ? "" : "none";
+    dd.style.display = hit ? "" : "none";
+    total++; if (hit) shown++;
+  });
+  document.querySelectorAll("main h3").forEach(function (h) {
+    var dl = h.nextElementSibling;
+    if (dl && dl.classList.contains("glossary")) {
+      var any = Array.prototype.some.call(dl.querySelectorAll("dt"), function (dt) { return dt.style.display !== "none"; });
+      h.style.display = any ? "" : "none";
+    }
+  });
+  document.getElementById("g-count").textContent = shown + " / " + total + "개 용어";
+}
+filterGlossary();
+</script>
+
+</body>
+</html>

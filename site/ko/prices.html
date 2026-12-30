@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>가격 &amp; 구독 — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="prices" data-lang="ko" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>가격 &amp; 구독</h1>
+    <p class="sub">각 소스의 비용과 과금 방식. 가격보다 과금 <em>모델</em>의 차이가 더 크며, 그 소스가 작업 방식에 맞는지를 결정하는 것은 모델입니다.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="note">
+      <strong>이 페이지가 담는 것과 담지 않는 것.</strong> <strong>공개(public)</strong> 수치는 공급사
+      요금표에서 2026-08-19에 재확인한 것으로 누구나 검증할 수 있습니다. <strong>제3자</strong> 수치는 비교
+      사이트에서 나온 미검증 정보입니다. 가격은 변하므로 의존하기 전에 공급사에 확인하십시오.
+    </div>
+  </section>
+
+  <section class="card" id="summary">
+    <div class="kicker">한눈에 보기</div>
+    <h2>소스마다 다른 과금 모델</h2>
+    <p class="lede">중요한 열은 "얼마"가 아니라 <strong>"무엇에 대해 과금하는가"</strong>입니다. 호출당 모델은
+      캐싱에 유리하고, 좌석당 모델은 작업을 한곳에 모으는 데 유리합니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>소스</th><th>과금 대상</th><th>진입 지점</th><th>연구 규모 티어</th><th>근거</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a></td>
+            <td><strong>API 호출</strong> — 응답 크기와 무관하게 1 요청 = 1 크레딧</td>
+            <td>Demo 무료 · 월 1만 호출</td>
+            <td>Analyst 월 $129(50만 호출, 10년 히스토리) · Lite 월 $499(200만 호출)</td>
+            <td><span class="pill pub">공개</span></td>
+          </tr>
+          <tr>
+            <td><a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a></td>
+            <td><strong>좌석과 접근 방식</strong> — 웹앱은 정액, API와 웨어하우스는 견적</td>
+            <td>Free · 전체 히스토리, CSV 내보내기, 대시보드 3개</td>
+            <td>Pro 월 $350 · API 및 Data Room(BigQuery/Snowflake 공유)은 견적</td>
+            <td><span class="pill pub">공개</span></td>
+          </tr>
+          <tr>
+            <td><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a></td>
+            <td><strong>협상 계약</strong> — 어느 티어에도 공개 요금표 없음</td>
+            <td><strong>없음.</strong> 무료 티어 2026-05-21 폐지</td>
+            <td>영업 문의만 가능. 보고된 최저 진입은 월 $999 Studio 플랜의 API 애드온</td>
+            <td><span class="pill pub">공개</span> + <span class="pill tp">제3자</span></td>
+          </tr>
+          <tr>
+            <td><a class="badge b-allium" href="sources/allium.html">Allium</a></td>
+            <td><strong>협상 계약</strong>, 데이터 볼륨과 전달 방식에 따라 확장</td>
+            <td>100유닛 Explorer 트라이얼</td>
+            <td>엔터프라이즈 전용. 제3자 보도는 진입가를 월 수천 달러 후반대로 추정</td>
+            <td><span class="pill tp">제3자</span></td>
+          </tr>
+          <tr>
+            <td><a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a></td>
+            <td colspan="4">🔒 이 공개판에서는 제한된 콘텐츠입니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="chainalysis">
+    <div class="kicker">비공개</div>
+    <h2>Chainalysis</h2>
+    <div class="note restricted"><strong>🔒 제한된 콘텐츠.</strong> 이 부분은 라이선스가 있거나 기밀인 자료에 근거하므로 공개판에서 제외했습니다.</div>
+  </section>
+
+  <section class="card" id="public">
+    <div class="kicker">공개 요금표</div>
+    <h2>나머지 소스의 가격</h2>
+
+    <h3><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> — 유일하게 투명한 곳</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>플랜</th><th>월 요금</th><th>연간 결제 시</th><th>월 호출 수</th><th>레이트 리밋</th><th>히스토리</th></tr></thead>
+        <tbody>
+          <tr><td>Demo</td><td>무료</td><td>—</td><td>10,000</td><td>100/분</td><td>제한적</td></tr>
+          <tr><td>Basic</td><td>$35</td><td>월 $29</td><td>100,000</td><td>300/분</td><td>2년</td></tr>
+          <tr><td><strong>Analyst</strong></td><td>$129</td><td>월 $103.20</td><td>500,000</td><td>500/분</td><td>10년</td></tr>
+          <tr><td>Lite</td><td>$499</td><td>월 $399.20</td><td>2,000,000</td><td>500/분</td><td>10년</td></tr>
+          <tr><td>Enterprise</td><td colspan="2">견적</td><td>맞춤</td><td>맞춤</td><td>10년 풀 해상도 · 80+ 엔드포인트 · 99.9% SLA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note"><strong>응답 크기와 무관하게 1 요청 = 1 크레딧</strong>이므로 비용 예측이 매우 쉽고
+      배치 처리에 유리합니다: 250개 자산을 반환하는 <code class="inline">/coins/markets</code> 호출 1건과
+      1개를 반환하는 호출 1건의 비용이 같습니다.</p>
+
+    <h3><a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a> — 무료 티어가 이례적으로 강력</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>플랜</th><th>가격</th><th>추가되는 것</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>$0</td><td>전체 히스토리, CSV 내보내기, 웹앱, Sheets/Excel 플러그인, MCP 접근, 맞춤 대시보드 3개</td></tr>
+          <tr><td>Pro</td><td>월 $350 · 연간 결제 시 월 $297.50</td><td>대시보드 무제한; 위 항목 전부 포함</td></tr>
+          <tr><td>API</td><td>견적</td><td>Python/TypeScript SDK 포함 REST, 일 250,000 요청</td></tr>
+          <tr><td>Data Room</td><td>견적</td><td>원시 블록체인 데이터, BigQuery·Snowflake 공유, 전담 지원 및 SLA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note">무료 티어에서 전체 히스토리와 CSV 내보내기를 제공하는 것은 드문 일입니다. 프로토콜
+      펀더멘털 작업이 간헐적이라면 무료 티어 + Sheets 플러그인으로 충분할 수 있습니다 — 구매 전에 확인할 가치가
+      있습니다.</p>
+
+    <h3><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a> — 어느 티어에도 공개 가격 없음</h3>
+    <p style="font-size:0.92rem">무료 API 티어는 <strong>2026년 5월 21일 폐지</strong>되었고, 구독이 없는 계정은
+      그날부로 API 접근을 잃었습니다. 유료 티어 중 가격을 공개한 곳이 없어 소규모 파일럿조차 영업 상담으로
+      시작해야 합니다. 제3자 비교 사이트는 최저 유료 진입을 월 $999 Studio Professional 플랜의 API 애드온
+      (가격 문의)으로 보고합니다 — <em>미검증 정보로 취급하십시오</em>. Snowflake를 포함한 엔터프라이즈 전달은
+      맞춤 방식입니다.</p>
+
+    <h3><a class="badge b-allium" href="sources/allium.html">Allium</a> — 엔터프라이즈, 견적 전용</h3>
+    <p style="font-size:0.92rem">공개 요금표가 없습니다. 평가용 100유닛 Explorer 트라이얼이 있습니다. 제3자
+      보도는 진입가를 월 수천 달러 후반대로 보며, 데이터 볼륨과 전달 방식(SQL IDE 대 스트리밍 대 웨어하우스
+      공유)에 따라 확장된다고 합니다 — <em>역시 미검증입니다.</em></p>
+  </section>
+
+  <section class="card" id="costing">
+    <div class="kicker">비공개</div>
+    <h2>연구 질문 하나에 얼마가 드는가?</h2>
+    <div class="note restricted"><strong>🔒 제한된 콘텐츠.</strong> 이 부분은 라이선스가 있거나 기밀인 자료에 근거하므로 공개판에서 제외했습니다.</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">단서 조항</div>
+    <h2>이 수치를 인용하기 전에</h2>
+    <ul class="tight">
+      <li><strong>공개 가격은 변합니다.</strong> 여러 공급사가 2025–26년에 가격이나 제품을 변경했습니다 — CoinDesk는 무료 티어를 폐지했고, CoinGecko는 티어명을 바꿨으며, Token Terminal은 가격을 조정했습니다. 구매 전에 공급사 페이지에서 확인하십시오.</li>
+      <li><strong>제3자 수치는 미검증입니다.</strong> CoinDesk와 Allium의 진입가는 공급사가 아니라 비교 사이트에서 나온 것입니다. 그렇게 표기했으며 사업 근거 자료에 사용해서는 안 됩니다.</li>
+      <li><strong>라이선스는 가격과 다릅니다.</strong> 무엇을 공표할 수 있는지는 별도로 협의됩니다. 인용할 수 없는 저렴한 소스는 저렴한 것이 아닙니다.</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">공개 요금표는 2026-08-19에 공급사 가격 페이지에서
+      재확인. 제3자 수치는 출처 표기 및 미검증.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="index.html">홈</a> · <a href="datasets.html">데이터셋 인덱스</a> · <a href="about.html">소개</a></div>
+</footer>
+
+</body>
+</html>

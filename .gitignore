@@ -1,0 +1,14 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Real passwords stay on this PC
+db.env
+kube/secret.yaml
+
+# Data is downloaded by the loader, never committed
+data/

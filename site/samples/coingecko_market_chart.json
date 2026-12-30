@@ -1,0 +1,23 @@
+{
+  "_meta": {
+    "source": "CoinGecko",
+    "endpoint": "GET https://api.coingecko.com/api/v3/coins/bitcoin/market_chart?vs_currency=usd&days=30",
+    "note": "Static illustrative capture (truncated). Arrays are [unix_ms_timestamp, value]. Granularity is automatic: 5-min <=1 day, hourly 2-90 days, daily >90 days.",
+    "captured": "2026-08-13"
+  },
+  "prices": [
+    [1779027899041, 77953.83],
+    [1779031499000, 78102.11],
+    [1779035099000, 77890.45]
+  ],
+  "market_caps": [
+    [1779027899041, 1561492954387],
+    [1779031499000, 1564463195889],
+    [1779035099000, 1560222981632]
+  ],
+  "total_volumes": [
+    [1779027899041, 33450938764],
+    [1779031499000, 33612207118],
+    [1779035099000, 33188864455]
+  ]
+}

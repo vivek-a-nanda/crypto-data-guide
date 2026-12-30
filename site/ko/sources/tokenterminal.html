@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Token Terminal — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<script src="../../assets/nav.js" data-active="tokenterminal" data-lang="ko" data-root="../"></script>
+
+<header class="hero h-tokenterminal">
+  <div class="hero-inner">
+    <h1>Token Terminal</h1>
+    <p class="sub">블록체인과 디앱의 재무 펀더멘털 — 수수료, 수익, 이익, P/S — 프로토콜을 기업처럼 읽을 수 있게
+      표준화. 주력 계층: <strong>레벨 2 (프로토콜 &amp; 스마트 컨트랙트)</strong>.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">개요</div>
+    <h2>어떤 회사인가</h2>
+    <p class="lede">헬싱키에서 출발한 플랫폼으로, 원시 온체인 이벤트를 자체 인덱싱(오라클·서드파티 의존 없음)해
+      표준화된 비교 가능한 재무 지표로 정규화합니다. <em>Crypto Fundamentals</em> 앱이 Bloomberg App Portal에
+      배포되어 블룸버그 터미널 워크플로 안에서 쓸 수 있습니다. 한마디로 "프로토콜의 손익계산서".</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="k">커버리지</div><div class="v">100+ 체인 · 1,200+ 앱 · 3,000+ 자산</div></div>
+      <div class="fact"><div class="k">지표</div><div class="v">수수료, 수익, 이익, TVL, 사용자, P/S, P/F</div></div>
+      <div class="fact"><div class="k">히스토리</div><div class="v">각 프로젝트 출시 시점부터 전체</div></div>
+      <div class="fact"><div class="k">해상도</div><div class="v">일별 시계열</div></div>
+      <div class="fact"><div class="k">접근</div><div class="v">웹 · Sheets/Excel · REST v2 · Snowflake/BigQuery</div></div>
+      <div class="fact"><div class="k">가격</div><div class="v">무료 웹 티어 · Pro 월 $350 · API 협의</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">커버리지</div>
+    <h2>표준화된 지표 모델</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>그룹</th><th>지표</th><th>애널리스트 관점의 대응물</th></tr></thead>
+        <tbody>
+          <tr><td><strong>손익계산서</strong></td><td>수수료 → 공급자측 수수료 → 수익 → 매출원가 → 영업비용 → 토큰 인센티브 → 이익</td><td>P&amp;L, 토큰 인센티브는 비용 처리(주식보상비용과 유사)</td></tr>
+          <tr><td><strong>밸류에이션</strong></td><td>P/F(가격/수수료), P/S(가격/매출), 유통·완전희석 시가총액</td><td>멀티플 기반 상대가치 비교</td></tr>
+          <tr><td><strong>사용 지표</strong></td><td>TVL, 일간/월간 활성 사용자, 트랜잭션 수, ARPU/AFPU, 거래량</td><td>KPI / 영업 지표</td></tr>
+          <tr><td><strong>기타</strong></td><td>개발자 활동(코어 개발자, 커밋), 트레저리 잔고 &amp; 흐름, 내부자 거래, 코호트 분석</td><td>대체 데이터 &amp; 거버넌스 신호</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:0.9rem; color:var(--ink-soft)">지표 정의가 1,200+ 프로젝트 전체에 일관 적용되어
+      동일 기준 스크리닝이 가능합니다 (예: "수익 성장률 상위 L2 중 P/S &lt; 20").</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">접근 &amp; 구조</div>
+    <h2>API 구조</h2>
+    <ul class="tight">
+      <li>베이스: <code class="inline">https://api.tokenterminal.com/v2</code> · 인증 <code class="inline">Authorization: Bearer {key}</code> · 분당 1,000 요청</li>
+      <li>핵심 엔드포인트: <code class="inline">/v2/projects</code>, <code class="inline">/v2/projects/{id}/metrics</code>, <code class="inline">/v2/projects/{id}/financials</code>, <code class="inline">/v2/metrics/…</code> (프로젝트 횡단)</li>
+      <li>노코드 경로: Google Sheets / Excel 플러그인, CSV 내보내기 지원 무료 웹 앱</li>
+      <li>웨어하우스: Data Room 티어에서 Snowflake / BigQuery 데이터 공유 (예: <code class="inline">tt_metrics.metrics</code>)</li>
+    </ul>
+
+    <h3>샘플: Uniswap의 일별 수수료 &amp; 수익</h3>
+<pre><span class="cm"># 요청</span>
+GET /v2/projects/uniswap/metrics
+      ?metric_ids=fees,revenue&amp;chain_ids=ethereum,base
+      &amp;start=2024-01-01&amp;end=2024-01-31
+Authorization: Bearer {TT_API_KEY}
+
+<span class="cm"># 응답 (축약; 부분 성공 모델: 유효한 시계열은 data에, 잘못된 파라미터는 errors에)</span>
+{ "data": [
+    { "timestamp": "2024-01-31", "project_id": "uniswap",
+      "chain": "ethereum", "fees": 1500000, "revenue": 450000 },
+    { "timestamp": "2024-01-31", "project_id": "uniswap",
+      "chain": "base",     "fees": 210000,  "revenue": 63000 }
+  ], "errors": [] }</pre>
+    <p style="font-size:0.88rem">정적 샘플 파일: <a href="../../samples/tokenterminal_uniswap_metrics.json">samples/tokenterminal_uniswap_metrics.json</a></p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">평가</div>
+    <h2>애널리스트 관점의 강점과 한계</h2>
+    <div class="two-col">
+      <div>
+        <div class="pro-title">강점</div>
+        <ul class="tight">
+          <li>GAAP 유사 표준화 지표 — 1,200+ 프로토콜을 주식 스타일로 동일 기준 비교.</li>
+          <li>자체 온체인 인덱싱; 블룸버그 터미널 배포로 기관 신뢰도 확보.</li>
+          <li>프로젝트 출시 시점부터의 전체 히스토리, 일별 해상도 — 추세·상대가치 작업에 적합.</li>
+          <li>애널리스트 워크플로에 맞는 소비 경로: Sheets/Excel, API/SDK, 웨어하우스 공유, 무료 웹 티어.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="con-title">한계</div>
+        <ul class="tight">
+          <li>펀더멘털 전용 — 시장 미시구조 없음; 롱테일·무수익 토큰은 부재.</li>
+          <li>"수익" 정의는 공급사 컨벤션이지 GAAP이 아님 — DefiLlama/Messari와 완전 호환 안 됨.</li>
+          <li>일별 해상도; API 티어는 개별 협의 가격만.</li>
+          <li>방법론·컨트랙트 매핑 갱신 시 과거치 수정 발생 — 캐시해 둔 추출물이 어긋날 수 있음.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>플랜 (약, 2025–26):</strong> Free (웹 전체 히스토리, Sheets/Excel, 대시보드 3개, CSV) ·
+      Pro 월 $350 · API 협의 (일 25만 요청) · Data Room / Enterprise 협의 (Snowflake/BigQuery, SLA).</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">참고 자료</div>
+    <h2>출처</h2>
+    <ul class="tight">
+      <li>tokenterminal.com/docs/api-reference — API 문서</li>
+      <li>tokenterminal.com/pricing — 플랜</li>
+      <li>tokenterminal.com/explorer/metrics/revenue — 지표 정의</li>
+      <li>Bloomberg App Portal 출시 발표 (2023년 5월)</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">사실관계 검증일: 2026-08-13.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="../index.html">홈</a> · <a href="../datasets.html">데이터셋 인덱스</a></div>
+</footer>
+
+</body>
+</html>

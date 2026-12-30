@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Crypto Data Catalog</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<script src="assets/nav.js" data-active="about" data-lang="en" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>About this catalog</h1>
+    <p class="sub">Purpose, dates and scope of this public edition.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">Purpose</div>
+    <h2>What this is</h2>
+    <p class="lede">A data catalog for financial analysts doing crypto research. It answers three questions:
+      <em>what data exists</em> (dataset index), <em>where it comes from</em> (the block→trade hierarchy and five source
+      profiles), and <em>how to think about it</em> (learning centre and FAQ). It documents five sources —
+      CoinDesk Data, CoinGecko, Token Terminal, Allium, and Chainalysis — chosen to complement each other:
+      regulated market benchmarks, broad aggregation, financial fundamentals, raw onchain depth, and attributed
+      cross-border flows respectively.</p>
+    <p class="lede" style="margin-top:12px">A sixth entry point sits above the sources: the
+      <a href="usecases/cross-border-flows.html">use cases</a>. Sources answer "what does this vendor sell";
+      a use case answers "how do I actually do this piece of work". The use cases are 🔒 restricted in this public edition.</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Governance</div>
+    <h2>Keeping facts current</h2>
+    <ul class="tight">
+      <li><strong>Verification dates:</strong> facts such as coverage counts, pricing and rate limits were checked on 2026-08-13 against vendor documentation and public pages. The price lists on the <a href="prices.html">Prices</a> page were re-checked on 2026-08-19.</li>
+      <li><strong>Expect drift:</strong> several vendors changed plans or products during 2025–26. Check the vendor's own page before relying on a figure.</li>
+      <li><strong>Samples:</strong> the files under <code class="inline">samples/</code> show the shape of each vendor's data. They are illustrations from documentation, not live market data.</li>
+      <li><strong>Restricted parts:</strong> pages and passages marked 🔒 rely on licensed or confidential material and are left out of this public edition.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Scope</div>
+    <h2>What may come next</h2>
+    <ul class="tight">
+      <li><strong>New sources</strong> under consideration for future editions: Glassnode / Nansen (onchain intelligence), Kaiko (institutional market data), Dune (community SQL analytics), DefiLlama (open TVL).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Colophon</div>
+    <h2>How it's built</h2>
+    <p class="lede">Static HTML/CSS/JS with no build step and no backend.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="index.html">Home</a></div>
+</footer>
+
+</body>
+</html>

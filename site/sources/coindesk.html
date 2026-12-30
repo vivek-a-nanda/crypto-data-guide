@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoinDesk Data — Crypto Data Catalog</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="coindesk" data-lang="en" data-root="../"></script>
+
+<header class="hero h-coindesk">
+  <div class="hero-inner">
+    <h1>CoinDesk Data</h1>
+    <p class="sub">Institutional market data &amp; FCA-regulated indices — formerly CCData / CryptoCompare.
+      Primary layers: <strong>Level 4 (market &amp; trading)</strong>, with index products reaching Level 5.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">Overview</div>
+    <h2>Who they are</h2>
+    <p class="lede">The institutional market-data arm of CoinDesk, formed when CoinDesk acquired CCData (the
+      UK FCA-regulated benchmark administrator formerly known as CryptoCompare) in October 2024. Its indices —
+      <strong>XBX</strong> (Bitcoin reference rate, running since 2014), <strong>CD20</strong> (investable large-cap index),
+      and <strong>CADLI</strong> (flagship aggregate price feed) — underpin ETFs, ICE futures, and OTC settlement.
+      Named clients include J.P. Morgan, LSEG/Refinitiv, and MSCI.</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="k">Exchanges</div><div class="v">300+ CEX &amp; DEX</div></div>
+      <div class="fact"><div class="k">Assets / pairs</div><div class="v">10,000+ / 300,000+</div></div>
+      <div class="fact"><div class="k">History</div><div class="v">Back to 2010, tick-level</div></div>
+      <div class="fact"><div class="k">Latency</div><div class="v">Real-time WebSocket; CD20 recalcs ~5s</div></div>
+      <div class="fact"><div class="k">Access</div><div class="v">REST + WebSocket, API key</div></div>
+      <div class="fact"><div class="k">Pricing</div><div class="v">Sales-only; free tier retired May 2026</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Coverage</div>
+    <h2>What you can get</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Family</th><th>Content</th><th>Hierarchy level</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Indices &amp; reference rates</strong></td><td>XBX, CD20, single-asset rates (ETX, SLX, XRX…), sector indices (DeFi, Stablecoin…), CESR staking rate; constituent weights/supplies/cap factors via transparency endpoints</td><td><span class="badge b-level">L4–L5</span></td></tr>
+          <tr><td><strong>Spot</strong></td><td>Tick trades, minute/hour/day OHLCV — per exchange or aggregated (CADLI/CCIX methodology, published PDFs)</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>Derivatives</strong></td><td>Futures OHLCV, minute-level funding-rate history, open interest; options history</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>Order book</strong></td><td>L2 snapshots + updates, claimed ~99.8% market coverage; per-exchange replay</td><td><span class="badge b-level">L4</span></td></tr>
+          <tr><td><strong>On-chain</strong></td><td>BTC/ETH network metrics; on-chain DEX data (thinner than dedicated onchain vendors)</td><td><span class="badge b-level">L1</span></td></tr>
+          <tr><td><strong>News</strong></td><td>Aggregated multi-source digital-asset news feed with categories</td><td><span class="badge b-level">L5</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Access &amp; structure</div>
+    <h2>API structure</h2>
+    <ul class="tight">
+      <li>REST base: <code class="inline">https://data-api.coindesk.com</code> · WebSocket: <code class="inline">wss://data-streamer.coindesk.com</code></li>
+      <li>Auth: <code class="inline">api_key</code> query param or <code class="inline">Authorization: Apikey {key}</code> header (keys from developers.coindesk.com)</li>
+      <li>Response envelope: <code class="inline">{"Data": …, "Err": {}}</code> with UPPER_SNAKE fields</li>
+      <li><strong>Linked-candle convention:</strong> a candle's OPEN equals the prior candle's CLOSE — differs from exchange-native candles; use FIRST_MESSAGE_VALUE fields for within-period values</li>
+      <li>Legacy hosts (<code class="inline">min-api.cryptocompare.com</code>) still exist post-rebrand — build against the new Data API only</li>
+    </ul>
+
+    <h3>Sample: daily OHLCV for the XBX Bitcoin index</h3>
+<pre><span class="cm"># Request</span>
+GET https://data-api.coindesk.com/index/cc/v1/historical/days
+      ?market=sda&amp;instrument=XBX-USD&amp;limit=2&amp;groups=OHLC,VOLUME&amp;api_key={KEY}
+
+<span class="cm"># Response (abbreviated)</span>
+{
+  "Data": [{
+    "UNIT": "DAY", "TIMESTAMP": 1733702400,
+    "OPEN": 50200.00, "HIGH": 50900.00, "LOW": 49500.00, "CLOSE": 50600.00,
+    "VOLUME": 20000.00, "QUOTE_VOLUME": 1004000000.00
+  }],
+  "Err": {}
+}</pre>
+    <p style="font-size:0.88rem">Static sample file: <a href="../samples/coindesk_xbx_daily.json">samples/coindesk_xbx_daily.json</a> ·
+      Tick variant: <code class="inline">/index/cc/v2/historical/messages</code> ·
+      WebSocket: subscribe <code class="inline">index_cc_v1_latest_tick</code> for XBX-USD.</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Assessment</div>
+    <h2>Strengths &amp; limitations for analysts</h2>
+    <div class="two-col">
+      <div>
+        <div class="pro-title">Strengths</div>
+        <ul class="tight">
+          <li>Regulated-benchmark pedigree — defensible for valuation, NAV, audit, and index-replication work.</li>
+          <li>Tick-level history to 2010 across 300+ venues; one normalized schema for spot, derivatives, order books, indices, and news.</li>
+          <li>Published, auditable index methodologies (CADLI/CCIX PDFs) vs. opaque aggregator averages.</li>
+          <li>Index transparency endpoints: daily constituents, weights, cap factors for CD20/CMI family.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="con-title">Limitations</div>
+        <ul class="tight">
+          <li>No free tier since May 21, 2026; no public pricing — every plan is a sales conversation.</li>
+          <li>Rebranding churn (CryptoCompare → CCData → CoinDesk Data) splits documentation across hosts.</li>
+          <li>On-chain coverage thin (mainly BTC/ETH) — use Allium for onchain depth.</li>
+          <li>Parent Bullish operates an exchange that is an index constituent venue — an optics caveat, mitigated by FCA benchmark regulation.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>Procurement note:</strong> plans span roughly "Start-Up" to "Enterprise", all sales-negotiated.
+      Rate limits are per-contract. Status page: status.cryptocompare.com.</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">References</div>
+    <h2>Sources</h2>
+    <ul class="tight">
+      <li>data.coindesk.com · developers.coindesk.com (API docs &amp; keys)</li>
+      <li>indices.coindesk.com — XBX, CD20, CADLI methodology PDFs</li>
+      <li>CDI → CoinDesk Data API migration guide (downloads.coindesk.com, June 2025)</li>
+      <li>Free-tier retirement notice: data.coindesk.com/blogs (May 2026)</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">Facts verified 2026-08-13.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="../index.html">Home</a> · <a href="../datasets.html">Dataset index</a></div>
+</footer>
+
+</body>
+</html>

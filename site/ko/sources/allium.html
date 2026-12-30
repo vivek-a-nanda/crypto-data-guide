@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allium — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+
+<script src="../../assets/nav.js" data-active="allium" data-lang="ko" data-root="../"></script>
+
+<header class="hero h-allium">
+  <div class="hero-inner">
+    <h1>Allium</h1>
+    <p class="sub">엔터프라이즈 온체인 데이터 — 약 100+ 체인의 원시·디코딩·가공 블록체인 데이터셋을 SQL로 조회하고
+      초 단위로 스트리밍. 주력 계층: <strong>레벨 1 (블록체인)</strong> &amp; <strong>레벨 2 (프로토콜)</strong>,
+      스테이블코인 분석은 레벨 5.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="kicker">개요</div>
+    <h2>어떤 회사인가</h2>
+    <p class="lede">스스로를 "온체인 금융의 기준 원장(system of record)"으로 포지셔닝: 원시 블록체인 이벤트를 수집·검증·정합화해
+      금융 분석에 바로 쓸 수 있는 데이터셋으로 만들고, SQL IDE(Explorer), 스트림(Datastreams), REST API,
+      웨어하우스 공유(Snowflake / BigQuery / Databricks)로 제공합니다. 고객사는 Visa, Stripe, Grayscale,
+      미 연준(Federal Reserve), 빅4 회계법인 등이며, Visa의 공개 스테이블코인 대시보드(Onchain Analytics)를 구동합니다.
+      SOC 1 &amp; SOC 2 인증.</p>
+
+    <div class="fact-grid">
+      <div class="fact"><div class="k">체인</div><div class="v">약 100–150 (제품별 상이)</div></div>
+      <div class="fact"><div class="k">스키마</div><div class="v">원시 · 디코딩(1만+ 프로토콜) · 가공</div></div>
+      <div class="fact"><div class="k">히스토리</div><div class="v">제네시스부터 전체</div></div>
+      <div class="fact"><div class="k">지연시간</div><div class="v">배치 약 1시간 · 스트리밍 1–3초</div></div>
+      <div class="fact"><div class="k">접근</div><div class="v">SQL IDE · API · Kafka/PubSub/SNS · 웨어하우스 공유</div></div>
+      <div class="fact"><div class="k">가격</div><div class="v">엔터프라이즈 계약; 100유닛 무료 체험</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">커버리지</div>
+    <h2>스키마 계층</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>계층</th><th>테이블 (예시)</th><th>답할 수 있는 질문</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>원시(Raw)</strong></td>
+            <td><code class="inline">ethereum.raw.blocks</code> · <code class="inline">ethereum.raw.transactions</code> · 로그 · 트레이스</td>
+            <td>온체인에서 일어난 모든 것 — <strong>임의 지갑 주소의 전체 거래 내역</strong> 포함 (from/to 주소로 필터)</td>
+          </tr>
+          <tr>
+            <td><strong>디코딩(Decoded)</strong></td>
+            <td>1만+ 프로토콜의 디코딩된 로그/트레이스</td>
+            <td>ABI 디코더 없이 사람이 읽을 수 있는 컨트랙트 이벤트</td>
+          </tr>
+          <tr>
+            <td><strong>가공 버티컬(Enriched)</strong></td>
+            <td><code class="inline">ethereum.dex.trades</code> · <code class="inline">crosschain.assets.transfers</code> · 잔고 · 렌딩 · 무기한선물 · NFT 체결(워시 트레이드 플래그) · 브리지 · 스테이블코인 지표 · <code class="inline">identity</code> 레이블 · 가격</td>
+            <td>금융 분석 즉시 활용: USD 금액 사전 계산, 엔터티 레이블링, 워시 트레이드 표시</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>스테이블코인 특화</h3>
+    <p style="font-size:0.9rem; color:var(--ink-soft)">Allium의 스테이블코인 버티컬은 Visa의 Onchain Analytics
+      대시보드(visaonchainanalytics.com)를 구동하며, 봇·워시·비유기적 활동을 걸러내는 <strong>"조정 볼륨(adjusted
+      volume)" 방법론</strong>을 사용합니다 — 예: 2026년 6월 조정 월간 볼륨 $1.79조(USDC 약 67%, USDT 약 32%),
+      원시 수치는 이보다 훨씬 큼. 실질 스테이블코인 결제 활동의 기준 데이터셋입니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">접근 &amp; 구조</div>
+    <h2>제품 &amp; 샘플 쿼리</h2>
+    <ul class="tight">
+      <li><strong>Explorer:</strong> <code class="inline">&lt;chain&gt;.&lt;schema&gt;.&lt;table&gt;</code> 구조의 SQL IDE; 쿼리는 API로도 실행 (비동기: 실행 → 상태 폴링 → 결과 조회)</li>
+      <li><strong>Datastreams:</strong> Kafka / Google Pub/Sub / Amazon SNS / websockets, 블록 확정 후 약 1–3초</li>
+      <li><strong>Developer API:</strong> 잔고·전송·가격 REST (밀리초 단위 조회)</li>
+      <li><strong>Datashares:</strong> 고객사의 Snowflake / BigQuery / Databricks 인스턴스로 테이블 직접 제공</li>
+      <li>인증: <code class="inline">X-API-KEY</code> 헤더 (app.allium.so)</li>
+    </ul>
+
+    <h3>샘플: 지갑 주소 거래 내역 (FAQ의 그 질문)</h3>
+<pre><span class="cm">-- 특정 주소가 보내거나 받은 모든 ETH 이체, 최신순</span>
+SELECT block_timestamp, hash, from_address, to_address,
+       value / 1e18 AS eth_value
+FROM   ethereum.raw.transactions
+WHERE  from_address = lower('0x28c6c06298d514db089934071355e5743bf21d60')
+   OR  to_address   = lower('0x28c6c06298d514db089934071355e5743bf21d60')
+ORDER  BY block_timestamp DESC
+LIMIT  100;</pre>
+
+    <h3>샘플: 이더리움 일별 DEX 거래량</h3>
+<pre><span class="cm">-- 최근 30일 일별 DEX 거래량과 트레이더 수</span>
+SELECT date(block_timestamp)                     AS date,
+       count(*)                                  AS num_trades,
+       count(DISTINCT transaction_from_address)  AS distinct_traders,
+       sum(usd_amount)                           AS total_usd_volume
+FROM   ethereum.dex.trades
+WHERE  block_timestamp &gt;= current_timestamp - INTERVAL '30 days'
+GROUP BY 1 ORDER BY 1 DESC;
+
+<span class="cm">-- date        num_trades  distinct_traders  total_usd_volume</span>
+<span class="cm">-- 2026-08-12     412,318            98,204  2,141,530,882.14</span>
+<span class="cm">-- 2026-08-11     389,552            91,877  1,876,204,113.02</span></pre>
+    <p style="font-size:0.88rem">정적 샘플 파일: <a href="../../samples/allium_dex_daily_volume.json">samples/allium_dex_daily_volume.json</a></p>
+  </section>
+
+  <section class="card">
+    <div class="kicker">평가</div>
+    <h2>애널리스트 관점의 강점과 한계</h2>
+    <div class="two-col">
+      <div>
+        <div class="pro-title">강점</div>
+        <ul class="tight">
+          <li>기관 신뢰도: SOC 1/2, SLA, Visa·연준·빅4가 사용 — 데이터 계보(lineage) 스토리가 강력.</li>
+          <li>웨어하우스 네이티브 제공 — 기존 BI/SQL 도구에 그대로 연결, 블록체인 인프라 불필요.</li>
+          <li>금융 분석용 가공(USD 금액, 워시 트레이드 플래그, 엔터티 레이블/클러스터링)이 모델링 수고를 줄임.</li>
+          <li>동일 스키마에서 배치(약 1시간)와 스트리밍(약 1–3초) 모두 지원; 제네시스부터 전체 히스토리.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="con-title">한계</div>
+        <ul class="tight">
+          <li>엔터프라이즈 전용·비공개 가격; 무료 체험은 Explorer 100유닛 — 개인 애널리스트의 임시 분석에는 부적합.</li>
+          <li>체인 수 주장이 페이지마다 다름(80/130/150+) — 체인별 가용성은 문서에서 확인.</li>
+          <li>조정 볼륨·정확도 수치는 공급사 주장이며 방법론 일부는 비공개.</li>
+          <li>배치 신선도(약 1시간)로는 장중 분석에 부족 — 유료 스트리밍 티어 필요.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note"><strong>지갑 분석 시 해석 유의점:</strong> 주소는 익명(한 엔터티 = 다수 주소);
+      비트코인의 UTXO 모델은 잔고를 미사용 출력에서 도출; 중앙화 거래소 내부 활동은 오프체인 —
+      입금은 보이지만 내부 체결은 보이지 않음.</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">참고 자료</div>
+    <h2>출처</h2>
+    <ul class="tight">
+      <li>allium.so · docs.allium.so — 제품 &amp; 스키마 문서</li>
+      <li>docs.allium.so/historical-verticals — DEX 체결, 전송, 신원</li>
+      <li>allium.so/blog — Visa × Allium 스테이블코인 방법론</li>
+      <li>visaonchainanalytics.com — Allium이 구동하는 공개 대시보드</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">사실관계 검증일: 2026-08-13.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="../index.html">홈</a> · <a href="../datasets.html">데이터셋 인덱스</a></div>
+</footer>
+
+</body>
+</html>

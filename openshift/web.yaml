@@ -1,0 +1,55 @@
+# The website: the app, a fixed name for it, and a public address.
+# Start:  oc apply -f openshift/web.yaml
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crypto-catalog
+  labels: {app.kubernetes.io/part-of: crypto-catalog}
+spec:
+  replicas: 1                  # how many copies to keep running
+  selector:
+    matchLabels: {app: crypto-catalog}
+  template:
+    metadata:
+      labels: {app: crypto-catalog}
+    spec:
+      containers:
+        - name: web
+          image: quay.io/vivek_a_nanda/crypto-data-catalog:0.1
+          ports:
+            - containerPort: 8080
+          readinessProbe:      # visitors are sent here only if this answers
+            httpGet: {path: /, port: 8080}
+          resources:
+            requests: {cpu: 20m, memory: 32Mi}
+            limits: {cpu: 200m, memory: 128Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            capabilities: {drop: [ALL]}
+            seccompProfile: {type: RuntimeDefault}
+---
+# Service = one fixed name for however many copies there are.
+apiVersion: v1
+kind: Service
+metadata:
+  name: crypto-catalog
+  labels: {app.kubernetes.io/part-of: crypto-catalog}
+spec:
+  selector: {app: crypto-catalog}
+  ports:
+    - port: 8080
+---
+# Route = the public https address. OpenShift chooses the address itself.
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: crypto-catalog
+  labels: {app.kubernetes.io/part-of: crypto-catalog}
+spec:
+  to: {kind: Service, name: crypto-catalog}
+  port: {targetPort: 8080}
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

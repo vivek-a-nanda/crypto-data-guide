@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prices &amp; subscriptions — Crypto Data Catalog</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<script src="assets/nav.js" data-active="prices" data-lang="en" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Prices &amp; subscriptions</h1>
+    <p class="sub">What each source costs and how it is charged. Pricing models differ more than prices do, and
+      the model is what decides whether a source fits how you work.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="card">
+    <div class="note">
+      <strong>What this page does and does not carry.</strong> <strong>Public</strong> figures come from vendor
+      rate cards, re-checked 2026-08-19 — anyone can verify them. <strong>Third-party</strong> figures come from
+      comparison sites and are unverified. Prices change, so check with the vendor before relying on them.
+    </div>
+  </section>
+
+  <section class="card" id="summary">
+    <div class="kicker">At a glance</div>
+    <h2>Different sources, different charging models</h2>
+    <p class="lede">The column that matters is not "how much" but <strong>"charged for what"</strong>. A per-call
+      model rewards caching; a per-seat model rewards concentrating work.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Source</th><th>Charged for</th><th>Entry point</th><th>Research-scale tier</th><th>Basis</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a></td>
+            <td><strong>API calls</strong> — 1 request = 1 credit, regardless of payload size</td>
+            <td>Demo free · 10k calls/mo</td>
+            <td>Analyst $129/mo (500k calls, 10y history) · Lite $499/mo (2M calls)</td>
+            <td><span class="pill pub">public</span></td>
+          </tr>
+          <tr>
+            <td><a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a></td>
+            <td><strong>Seats and access mode</strong> — web app flat, API and warehouse quoted</td>
+            <td>Free · full history, CSV export, 3 dashboards</td>
+            <td>Pro $350/mo · API and Data Room (BigQuery/Snowflake share) quoted</td>
+            <td><span class="pill pub">public</span></td>
+          </tr>
+          <tr>
+            <td><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a></td>
+            <td><strong>Negotiated contract</strong> — no published rate card at any tier</td>
+            <td><strong>None.</strong> Free tier retired 21 May 2026</td>
+            <td>Sales-only. Lowest reported entry is an API add-on to a $999/mo Studio plan</td>
+            <td><span class="pill pub">public</span> + <span class="pill tp">third-party</span></td>
+          </tr>
+          <tr>
+            <td><a class="badge b-allium" href="sources/allium.html">Allium</a></td>
+            <td><strong>Negotiated contract</strong>, scaled by data volume and delivery mode</td>
+            <td>100-unit Explorer trial</td>
+            <td>Enterprise only. Third-party reporting puts entry in the high four figures per month</td>
+            <td><span class="pill tp">third-party</span></td>
+          </tr>
+          <tr>
+            <td><a class="badge b-chainalysis" href="sources/chainalysis.html">Chainalysis</a></td>
+            <td colspan="4">🔒 Restricted in this public edition.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" id="chainalysis">
+    <div class="kicker">Restricted</div>
+    <h2>Chainalysis</h2>
+    <div class="note restricted"><strong>🔒 Restricted content.</strong> This part is left out of the public edition because it relies on licensed or confidential material.</div>
+  </section>
+
+  <section class="card" id="public">
+    <div class="kicker">Public rate cards</div>
+    <h2>What the others charge</h2>
+
+    <h3><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> — the only transparent one</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Plan</th><th>Monthly</th><th>Annual billing</th><th>Calls/month</th><th>Rate limit</th><th>History</th></tr></thead>
+        <tbody>
+          <tr><td>Demo</td><td>Free</td><td>—</td><td>10,000</td><td>100/min</td><td>limited</td></tr>
+          <tr><td>Basic</td><td>$35</td><td>$29/mo</td><td>100,000</td><td>300/min</td><td>2 years</td></tr>
+          <tr><td><strong>Analyst</strong></td><td>$129</td><td>$103.20/mo</td><td>500,000</td><td>500/min</td><td>10 years</td></tr>
+          <tr><td>Lite</td><td>$499</td><td>$399.20/mo</td><td>2,000,000</td><td>500/min</td><td>10 years</td></tr>
+          <tr><td>Enterprise</td><td colspan="2">quoted</td><td>custom</td><td>custom</td><td>10y full resolution · 80+ endpoints · 99.9% SLA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note"><strong>1 request = 1 credit regardless of payload</strong>, which makes cost trivially
+      predictable and rewards batching: one <code class="inline">/coins/markets</code> call returning 250 assets
+      costs the same as one call returning one.</p>
+
+    <h3><a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a> — free tier is unusually capable</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Plan</th><th>Price</th><th>What it adds</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>$0</td><td>Full historical data, CSV export, web app, Sheets/Excel plugin, MCP access, 3 custom dashboards</td></tr>
+          <tr><td>Pro</td><td>$350/mo · $297.50 annual</td><td>Unlimited dashboards; everything above</td></tr>
+          <tr><td>API</td><td>quoted</td><td>REST with Python/TypeScript SDKs, 250,000 requests/day</td></tr>
+          <tr><td>Data Room</td><td>quoted</td><td>Raw blockchain data, BigQuery and Snowflake sharing, dedicated support and SLA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="chart-note">Full history and CSV export on the free tier is rare. For occasional protocol-fundamentals
+      work, the free tier plus the Sheets plugin may genuinely be enough — worth confirming before any purchase.</p>
+
+    <h3><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a> — no public price at any tier</h3>
+    <p style="font-size:0.92rem">The free API tier was <strong>retired on 21 May 2026</strong>; accounts without a
+      subscription lost API access on that date. No paid tier publishes a price, so even a small pilot begins with a
+      sales conversation. Third-party comparisons report the lowest paid entry as an API add-on to a $999/month
+      Studio Professional plan, price on enquiry — <em>treat that as unverified</em>. Enterprise delivery
+      (including Snowflake) is bespoke.</p>
+
+    <h3><a class="badge b-allium" href="sources/allium.html">Allium</a> — enterprise, quote-only</h3>
+    <p style="font-size:0.92rem">No published rate card. A 100-unit Explorer trial exists for evaluation. Third-party
+      reporting places entry pricing in the high four figures per month, scaling with data volume and delivery mode
+      (SQL IDE vs streams vs warehouse share) — <em>again unverified.</em></p>
+  </section>
+
+  <section class="card" id="costing">
+    <div class="kicker">Restricted</div>
+    <h2>What does one research question cost?</h2>
+    <div class="note restricted"><strong>🔒 Restricted content.</strong> This part is left out of the public edition because it relies on licensed or confidential material.</div>
+  </section>
+
+  <section class="card">
+    <div class="kicker">Caveats</div>
+    <h2>Before quoting any of this</h2>
+    <ul class="tight">
+      <li><strong>Public prices drift.</strong> Several vendors changed pricing or products during 2025–26 — CoinDesk retired its free tier, CoinGecko renamed tiers, Token Terminal repriced. Check the vendor's own page before buying.</li>
+      <li><strong>Third-party figures are unverified.</strong> The CoinDesk and Allium entry points come from comparison sites, not the vendors. They are marked as such and should not be used in a business case.</li>
+      <li><strong>Licensing is not the same as price.</strong> What you may publish is agreed separately. A cheap source you cannot cite is not cheap.</li>
+    </ul>
+    <p style="font-size:0.82rem; color:var(--ink-faint)">Public rate cards re-checked 2026-08-19 against vendor
+      pricing pages. Third-party figures attributed and
+      unverified.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="index.html">Home</a> · <a href="datasets.html">Dataset index</a> · <a href="about.html">About</a></div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학습 센터 — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="learn" data-lang="ko" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>학습 센터</h1>
+    <p class="sub">금융 애널리스트를 위한 크립토 기초 — <a href="index.html" style="color:#cfe3ff">카탈로그 계층 구조</a>와
+      같은 다섯 레벨로 구성했습니다: 블록체인이 거래를 결제(정산)하는 원리부터 스테이블코인이 결제 인프라가 되기까지.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== 기초 ===== -->
+  <section class="card" id="fundamentals">
+    <div class="kicker">기초</div>
+    <h2>다섯 레벨로 이해하기</h2>
+
+    <h3><span class="badge b-level">L1</span> 블록체인 &amp; 합의 — 결제(정산)의 기반</h3>
+    <p class="lede">블록체인은 거래를 <strong>블록</strong> 단위로 묶어 <strong>합의 메커니즘</strong>으로 검증하는
+      추가 전용(append-only) 분산 원장입니다: 작업증명(비트코인 — 채굴자, 블록 간격 약 10분) 또는 지분증명(이더리움,
+      솔라나 — 자본을 예치한 밸리데이터, 이더리움은 약 12초). 모든 거래는 희소한 블록 공간에 대한 수수료(이더리움의
+      "<strong>가스</strong>")를 내므로, 수수료 수준이 곧 네트워크 수요의 지표입니다. 모든 기록은 공개됩니다 —
+      임의 지갑 주소의 전체 거래 내역도 조회할 수 있습니다(<a href="faq.html">FAQ</a> 참고).
+      <em>이 계층의 데이터:</em> 원시 블록·트랜잭션, 가스 가격, 밸리데이터/스테이킹 통계, 활성 주소 →
+      <a href="sources/allium.html">Allium</a> 원시 테이블, <a href="sources/coindesk.html">CoinDesk</a> 온체인 지표.</p>
+
+    <h3><span class="badge b-level">L2</span> 프로토콜 &amp; 스마트 컨트랙트 — 프로그래밍 가능한 금융</h3>
+    <p class="lede">프로그래머블 체인은 <strong>스마트 컨트랙트</strong>를 실행합니다: 토큰(ERC-20 표준)과 금융
+      프로토콜을 정의하는 자동 실행 코드입니다. <strong>DeFi</strong>는 중개자 없이 대출(Aave), 거래(Uniswap 같은
+      <strong>DEX</strong>), 파생상품을 구현하고, <strong>브리지</strong>는 체인 간에 자산을 옮깁니다. 프로토콜의
+      건전성은 기업처럼 읽습니다: 벌어들인 수수료, 프로토콜이 가져가는 수익, <strong>TVL</strong>(총 예치 가치 ≈ AUM).
+      <em>이 계층의 데이터:</em> 디코딩된 컨트랙트 이벤트, TVL, DEX 스왑·유동성, 프로토콜 수수료/수익 →
+      <a href="sources/tokenterminal.html">Token Terminal</a> 펀더멘털, <a href="sources/allium.html">Allium</a>
+      디코딩/DEX 테이블, <a href="sources/coingecko.html">CoinGecko</a> 온체인 DEX.</p>
+
+    <h3><span class="badge b-level">L3</span> 자산 &amp; 토큰 — 투자 대상</h3>
+    <p class="lede"><strong>코인</strong>은 블록체인의 네이티브 자산(BTC, ETH, SOL)이고, <strong>토큰</strong>은 기존
+      체인 위에 스마트 컨트랙트로 발행됩니다(UNI, USDC). 주요 분류: <strong>스테이블코인</strong>(법정화폐 연동 —
+      USDT, USDC), <strong>랩드 자산</strong>(WBTC = 이더리움 위의 비트코인), 거버넌스/유틸리티 토큰,
+      <strong>NFT</strong>. 핵심 실사 질문은 하나입니다: 이 토큰은 무엇을 <em>대표한다고 주장</em>하며, 그 주장은
+      누가 보증하는가? <em>이 계층의 데이터:</em> 공급량, 시가총액 &amp; FDV, 스테이블코인 발행/페그, 보유자 분포 →
+      <a href="sources/coingecko.html">CoinGecko</a> 스냅샷, <a href="sources/allium.html">Allium</a> 잔고/전송.</p>
+
+    <h3><span class="badge b-level">L4</span> 시장 &amp; 거래 — 가격 발견</h3>
+    <p class="lede">자산은 <strong>CEX</strong>(Coinbase, Binance — 수탁형 오더북)와 <strong>DEX</strong>(대부분
+      유동성 풀에 대해 가격을 산출하는 <strong>AMM</strong>)에서 거래됩니다. 시장은 현물과 파생으로 나뉘며 — 크립토
+      거래량은 무기한 선물이 지배적 — 기준 가격은 <strong>지수</strong>(XBX, CD20)가 제공합니다. 수백 개 거래소에
+      쪼개진 유동성 탓에 통합 가격 산출과 거래량 품질 평가가 실제 분석 과제입니다. <em>이 계층의 데이터:</em>
+      OHLCV, 틱 체결, 오더북 뎁스, 펀딩레이트, 미결제약정, 지수 값 →
+      <a href="sources/coindesk.html">CoinDesk Data</a>(주력), <a href="sources/coingecko.html">CoinGecko</a> 집계,
+      <a href="sources/allium.html">Allium</a> DEX 체결.</p>
+
+    <h3><span class="badge b-level">L5</span> 애플리케이션 &amp; 기관 — 크립토와 전통 금융의 만남</h3>
+    <p class="lede">크립토 인프라는 이제 전통 금융과 연결됩니다: <strong>스테이블코인 결제</strong>(Visa 정산,
+      Stripe 지급, 국경 간 B2B), <strong>현물 BTC/ETH ETF</strong>(2024년 미국 승인), 그리고 BlackRock·Franklin
+      Templeton·JPMorgan이 온체인으로 발행하는 <strong>실물자산(RWA) 토큰화</strong> — 국채, MMF 등. 규제(GENIUS Act,
+      MiCA)와 기관 채택 지표가 가장 중요해지는 계층입니다. <em>이 계층의 데이터:</em> ETF 자금 흐름 &amp; 지수
+      벤치마크, 스테이블코인 정산 볼륨, 토큰화 펀드 AUM →
+      <a href="sources/allium.html">Allium</a> 스테이블코인 지표,
+      <a href="sources/coindesk.html">CoinDesk</a> 지수.</p>
+  </section>
+
+
+
+  <!-- ===== 실제 데이터 읽기 ===== -->
+  <section class="card" id="reading">
+    <div class="kicker">비공개</div>
+    <h2>숫자 표에서 방어 가능한 한 문장까지</h2>
+    <div class="note restricted"><strong>🔒 제한된 콘텐츠.</strong> 이 부분은 라이선스가 있거나 기밀인 자료에 근거하므로 공개판에서 제외했습니다.</div>
+  </section>
+
+  <!-- ===== 트렌드 ===== -->
+  <section class="card" id="trends">
+    <div class="kicker">최신 트렌드 · 2026년 중반</div>
+    <h2>블록체인에서 스테이블코인까지: 애플리케이션 스토리</h2>
+    <p class="lede">수치는 근사치이며 날짜와 함께 공개 트래커(DefiLlama, L2Beat, rwa.xyz, The Block)와 보도자료에서
+      가져왔습니다 — 고객 보고서에 인용하기 전에 갱신하세요.</p>
+
+    <h3>1 · 스테이블코인, 규제받는 결제 인프라가 되다</h3>
+    <ul class="tight">
+      <li>스테이블코인 총 시가총액 약 $2,900–3,200억 (2025년 11월 $3,000억 돌파); USDT 약 $1,800억 + USDC 약 $750억이 약 89% 점유.</li>
+      <li><strong>GENIUS Act</strong> 2025년 7월 18일 서명 — 미국 최초의 연방 스테이블코인 법제: 100% 유동자산 준비금, 규제받는 발행사, 2026년까지 OCC/재무부 세부 규정 제정 중.</li>
+      <li>Visa: USDC 정산 가동, 연환산 약 $70억 run-rate — 9개 블록체인·130+ 카드 프로그램 (2026년 4월). Stripe(Bridge 인수 후): 연환산 약 $4,000억 스테이블코인 볼륨, 약 60%가 B2B.</li>
+      <li>Visa 공개 대시보드(<a href="sources/allium.html">Allium</a> 구동): 봇/워시 활동을 걸러낸 <em>조정</em> 볼륨 기준 2026년 6월 $1.79조.</li>
+      <li><strong>남은 질문은 지리입니다.</strong> 스테이블코인은 국경 간 결제에 점점 더 많이 쓰이지만, 블록체인은 국가를 기록하지 않습니다 — 따라서 "미국에서 나이지리아로 얼마가 이동했는가"는 체인에서 그대로 읽어낼 수 없으며 추정해야 합니다. 언론 보도를 포함해 접하는 모든 지리 관련 크립토 수치는 측정이 아니라 추정으로 다루십시오.</li>
+    </ul>
+
+    <h3>2 · 현물 ETF, 크립토를 증권 계좌 안으로</h3>
+    <ul class="tight">
+      <li>미국 현물 비트코인 ETF(2024년 1월 출시)는 2026년 고점에 총순자산 약 $1,580억; BlackRock IBIT 단독 약 $800억 — 역대 최단기간 달성.</li>
+      <li>현물 이더리움 ETF(2024년 7월)에 이어 <strong>스테이킹 ETF</strong>가 2026년 3월 등장, 스테이킹 보상의 약 82%를 주주에게 전달.</li>
+      <li>ETF의 NAV는 규제 기준가로 산출 — <a href="sources/coindesk.html">CoinDesk</a> 지수 제품군의 본령.</li>
+    </ul>
+
+    <h3>3 · 실물자산의 온체인 이동</h3>
+    <ul class="tight">
+      <li>토큰화 RWA(스테이블코인 제외) 약 $260–320억, 전년 대비 약 4배; 토큰화 미 국채가 최대 카테고리.</li>
+      <li>BlackRock의 BUIDL 토큰화 MMF 약 $25억; JPMorgan, Franklin Templeton, Goldman, BNY도 참여 중.</li>
+    </ul>
+
+    <h3>4 · 스케일링의 통합, DeFi의 성숙</h3>
+    <ul class="tight">
+      <li>이더리움 L2 약 70+개, 합산 TVL 약 $450–480억; Arbitrum + Base + Optimism이 L2 트랜잭션의 약 90% 처리.</li>
+      <li>DeFi TVL 약 $700–720억 (2026년 6월, 1월 약 $1,150억에서 하락) — 가격 약세와 보안 사고(2026년 상반기 약 $9.4억 도난) 영향. 프로토콜 펀더멘털(<a href="sources/tokenterminal.html">Token Terminal</a>)이 승자와 나머지를 가르는 국면.</li>
+    </ul>
+  </section>
+
+  <!-- ===== 용어집 안내 ===== -->
+  <section class="card" id="glossary">
+    <div class="kicker">용어집</div>
+    <h2>낯선 용어가 있나요?</h2>
+    <p class="lede">이 카탈로그 전체에서 쓰이는 모든 용어 — 시장 데이터 전문용어(OHLCV, 틱, 오더북), 지수·규제
+      이름(XBX, CD20, FCA, NAV), 크립토 개념(가스, TVL, UTXO), 전송 기술(REST, WebSocket, SQL) — 를
+      전용 <a href="glossary.html"><strong>용어집 페이지</strong></a>에서 애널리스트의 언어로 정의했습니다.
+      검색창으로 빠르게 찾을 수 있습니다.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="index.html">홈</a> · 수치는 2026-08-13 기준 근사치 — 인용 전 DefiLlama / L2Beat / rwa.xyz / The Block에서 갱신하세요.</div>
+</footer>
+
+</body>
+</html>

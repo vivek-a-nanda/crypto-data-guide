@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>애널리스트 FAQ — 크립토 데이터 카탈로그</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<script src="../assets/nav.js" data-active="faq" data-lang="ko" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>애널리스트 FAQ</h1>
+    <p class="sub">질문으로 탐색하는 카탈로그. 각 답변은 그 질문에 답하는 데이터셋을 직접 가리킵니다 —
+      찾는 질문이 없다면 <a href="datasets.html" style="color:#cfe3ff">데이터셋 인덱스</a>를 검색하거나 <a href="about.html" style="color:#cfe3ff">소개</a>를 참고하세요.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card faq">
+
+    <details open>
+      <summary>비트코인이나 이더리움에서 특정 지갑 주소(wallet id)의 실제 거래 데이터를 받을 수 있나요?</summary>
+      <div class="a">
+        <p><strong>네 — 바로 그것이 레벨 1 블록체인 계층 데이터셋이 제공하는 데이터입니다.</strong> 두 체인 모두
+        공개 원장입니다: "지갑 id"는 공개 주소이며, 그 주소가 보내거나 받은 모든 거래가 영구히 기록되어 누구나
+        조회할 수 있습니다.</p>
+        <p style="margin-top:8px">카탈로그의 다섯 소스 중 주소 단위 조회를 제공하는 것은
+        <a class="badge b-allium" href="sources/allium.html">Allium</a>뿐입니다 — 원시 테이블 또는 가공 테이블
+        (전송, 잔고)에 대한 SQL:</p>
+<pre><span class="cm">-- 특정 주소와 관련된 모든 ETH 이체, 최신순</span>
+SELECT block_timestamp, hash, from_address, to_address, value / 1e18 AS eth
+FROM   ethereum.raw.transactions
+WHERE  from_address = lower('0x28c6…d60') OR to_address = lower('0x28c6…d60')
+ORDER  BY block_timestamp DESC;</pre>
+        <p><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>와
+        <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>은 자산/프로토콜 수준
+        집계이고, <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a>는 시장 수준입니다 —
+        셋 다 주소 단위 조회는 제공하지 않습니다. 단발성 조회라면 무료 블록 익스플로러(이더리움 Etherscan,
+        비트코인 mempool.space)로도 충분합니다.</p>
+        <p style="margin-top:8px"><strong>분석에 쓰기 전 알아야 할 세 가지 유의점:</strong></p>
+        <ul class="tight">
+          <li><strong>익명성(pseudonymity):</strong> 주소는 신원이 아닙니다 — 한 엔터티가 보통 여러 주소를 통제합니다. Allium의 신원 레이블과 지갑 클러스터링이 이를 부분적으로 보완합니다.</li>
+          <li><strong>비트코인의 UTXO 모델:</strong> 비트코인에는 계좌 잔고가 없습니다. "잔고"는 미사용 출력(UTXO)에서 도출되고 지갑이 주소를 계속 바꾸므로, 주소 단위 내역은 엔터티 단위 내역을 과소평가합니다.</li>
+          <li><strong>CEX 경계:</strong> 중앙화 거래소 내부의 활동은 오프체인입니다. 바이낸스로의 입금은 보이지만, 그 뒤의 내부 체결은 보이지 않습니다. 온체인 데이터는 거래소·지갑 <em>사이의</em> 흐름을 보여줄 뿐, 그 <em>안의</em> 활동은 보여주지 않습니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>지갑의 소유자를 알 수 있나요 — 주소를 실제 엔터티에 매핑할 수 있나요?</summary>
+      <div class="a">부분적으로 가능합니다. <a class="badge b-allium" href="sources/allium.html">Allium</a>이 신원
+        레이블(거래소, 펀드, 프로토콜 트레저리, 제재/해커 주소)을 큐레이션하고, 행동 기반 지갑 클러스터링으로 같은
+        엔터티가 통제할 가능성이 높은 주소들을 묶어줍니다. 기관 액터에 대한 커버리지는 좋지만 리테일 지갑은
+        희박합니다. 공개 데이터만으로 완전한 신원 특정은 불가능하며 — 이를 시도하는 것 자체가 회사의 컴플라이언스·
+        프라이버시 정책이 다루는 경계이기도 합니다.
+        <p style="margin-top:8px">클러스터링은 <em>추론</em>으로 읽으십시오: 개정되는 행태적 판단입니다. 공급사는 이를 재계산하며, 개정이 일어나면 지난 분기에 공표한 수치가 조용히 바뀝니다.</p></div>
+    </details>
+
+    <details>
+      <summary>크립토 가치가 <em>국가 간</em>에 얼마나 이동했는지 측정할 수 있나요?</summary>
+      <div class="a"><div class="note restricted"><strong>🔒 제한된 콘텐츠.</strong> 이 부분은 라이선스가 있거나 기밀인 자료에 근거하므로 공개판에서 제외했습니다.</div></div>
+    </details>
+
+    <details>
+      <summary>관할권별 스테이블코인 채택을 비교하거나, 리테일인지 기관인지 구분할 수 있나요?</summary>
+      <div class="a"><div class="note restricted"><strong>🔒 제한된 콘텐츠.</strong> 이 부분은 라이선스가 있거나 기밀인 자료에 근거하므로 공개판에서 제외했습니다.</div></div>
+    </details>
+
+    <details>
+      <summary>스테이블코인 활동 중 제재 대상이나 불법 엔터티와 접촉하는 비중은 얼마인가요?</summary>
+      <div class="a"><div class="note restricted"><strong>🔒 제한된 콘텐츠.</strong> 이 부분은 라이선스가 있거나 기밀인 자료에 근거하므로 공개판에서 제외했습니다.</div></div>
+    </details>
+
+    <details>
+      <summary>밸류에이션·NAV·감사 보고서에 어떤 가격을 인용해야 방어 가능한가요?</summary>
+      <div class="a"><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a> — FCA 규제 벤치마크
+        (비트코인 XBX, 대형주 CD20, 집계 피드 CADLI)는 방법론이 공개되어 있고 이미 ETF, ICE 선물, OTC 정산의
+        기준가입니다. 규제 벤치마크가 없는 롱테일 자산은
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a> 집계 가격을 "참고용"으로 명시하고
+        사용하세요.</div>
+    </details>
+
+    <details>
+      <summary>백테스트용 장중·틱 단위 히스토리를 구할 수 있나요?</summary>
+      <div class="a"><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a>가 주력입니다:
+        300+ 거래소, 2010년까지의 틱 체결과 분/시간/일 OHLCV.
+        <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>는 시간봉이 한계(5분봉은 Enterprise
+        전용, 약 10일 전까지) — 일 단위 전략에는 충분하나 미시구조 분석에는 부적합.
+        <a class="badge b-allium" href="sources/allium.html">Allium</a>은 온체인 DEX 시장에 대해 블록 단위
+        (이더리움 약 12초) 해상도를 제공합니다.</div>
+    </details>
+
+    <details>
+      <summary>프로토콜의 "손익계산서"는 어떻게 읽나요 — Uniswap은 실제로 수익성이 있나요?</summary>
+      <div class="a"><a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a> — 수수료 →
+        공급자측 수수료 → 수익 → 토큰 인센티브 → 이익의 표준화 체계와 P/S·P/F 멀티플을 1,200+ 프로토콜에 동일
+        기준으로 제공합니다. 인용 전 프로젝트별 지표 정의를 확인하세요: "수익"은 GAAP이 아닌 공급사 컨벤션이고,
+        토큰 인센티브의 비용 처리가 이익 그림을 크게 바꿉니다.</div>
+    </details>
+
+    <details>
+      <summary>봇/워시 볼륨을 제외한 실질 스테이블코인 결제 활동을 측정할 수 있나요?</summary>
+      <div class="a"><a class="badge b-allium" href="sources/allium.html">Allium</a> — 스테이블코인 버티컬이 Visa의
+        공개 Onchain Analytics 대시보드를 구동하며, 비유기적 활동을 걸러내는 "조정 볼륨" 방법론을 사용합니다
+        (2026년 6월: 조정 월간 볼륨 $1.79조, 원시 수치는 훨씬 큼).
+        자산 관점의 시총·페그 데이터는 <a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>가
+        커버합니다.</div>
+    </details>
+
+    <details>
+      <summary>거래소 준비금이나 대형 보유자("고래")의 움직임을 모니터링할 수 있나요?</summary>
+      <div class="a"><a class="badge b-allium" href="sources/allium.html">Allium</a> — 잔고 테이블을 신원 레이블과
+        조인하면 거래소/엔터티별 보유량 추이를 볼 수 있고, Datastreams는 블록 확정 후 약 1–3초 안에 대형 이체
+        알림을 줄 수 있습니다. CEX 유의점은 동일: 온체인 준비금 지갑은 보이지만 내부 장부는 보이지 않습니다.</div>
+    </details>
+
+    <details>
+      <summary>각 소스의 데이터는 얼마나 신선한가요?</summary>
+      <div class="a">
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>소스</th><th>신선도</th></tr></thead>
+          <tbody>
+            <tr><td><a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a></td><td>실시간 WebSocket 틱; CD20 지수는 약 5초마다 재계산</td></tr>
+            <tr><td><a class="badge b-allium" href="sources/allium.html">Allium</a></td><td>스트리밍은 블록 확정 후 약 1–3초; 배치 분석 테이블은 약 1시간</td></tr>
+            <tr><td><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a></td><td>REST 약 30–60초 캐시; 유료 플랜은 WebSocket</td></tr>
+            <tr><td><a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a></td><td>펀더멘털 일별 갱신</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>유료 계약 없이 오늘 당장 쓸 수 있는 건 무엇인가요?</summary>
+      <div class="a"><a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>의 데모 티어(월 1만 콜,
+        출처 표기 필요)와 <a class="badge b-tokenterminal" href="sources/tokenterminal.html">Token Terminal</a>의
+        무료 웹 앱 + Google Sheets/Excel 플러그인(전체 히스토리, CSV 내보내기).
+        <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk Data</a>는 2026년 5월부터 무료 티어가
+        없고, <a class="badge b-allium" href="sources/allium.html">Allium</a>은 소규모 체험판(Explorer 100유닛)만
+        제공합니다.</div>
+    </details>
+
+    <details>
+      <summary>같은 자산, 같은 시각인데 소스마다 가격이 왜 다른가요?</summary>
+      <div class="a">크립토에는 단일한 "그 가격"이 없기 때문입니다 — 수백 개 거래소가 같은 자산을 동시에 거래합니다.
+        어그리게이터마다 다른 거래소 집합에 다른 거래량 가중 평균을 적용하고
+        (<a class="badge b-coingecko" href="sources/coingecko.html">CoinGecko</a>의 글로벌 평균 vs
+        <a class="badge b-coindesk" href="sources/coindesk.html">CoinDesk</a>의 유동성 가중 + 이상치 제외
+        CADLI/XBX), 캐시 주기도 다릅니다. 보고서의 일관성을 위해 하나의 방법론을 정해 명시하고 사용하세요.</div>
+    </details>
+
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">크립토 데이터 카탈로그 · <a href="index.html">홈</a> · <a href="datasets.html">데이터셋 인덱스</a></div>
+</footer>
+
+</body>
+</html>

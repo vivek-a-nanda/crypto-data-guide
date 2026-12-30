@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossary — Crypto Data Catalog</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<script src="assets/nav.js" data-active="glossary" data-lang="en" data-root=""></script>
+
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Glossary</h1>
+    <p class="sub">Every term this catalog uses without explaining it inline — market-data jargon, index names,
+      regulators, crypto concepts, and delivery tech. Written for a financial analyst with no crypto background.</p>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="filters">
+      <div>
+        <label for="g-search">Find a term</label>
+        <input type="text" id="g-search" placeholder="e.g. OHLCV, XBX, gas…" oninput="filterGlossary()">
+      </div>
+      <div class="count" id="g-count"></div>
+    </div>
+
+    <h3>Market &amp; trading data</h3>
+    <dl class="glossary" id="g1">
+      <dt>OHLCV</dt>
+      <dd>Open, High, Low, Close, Volume — the five numbers that summarize one period (a day, an hour, a minute) of
+        trading into a "candle". Example for one day: open $78,410 / high $79,105 / low $76,982 / close $77,671 /
+        volume 24,318 BTC. The standard input for price charts and backtests.</dd>
+      <dt>Tick / tick data</dt>
+      <dd>One individual trade: timestamp, price, size, side. The finest-grained market data — thousands of ticks are
+        aggregated into each OHLCV candle.</dd>
+      <dt>Order book / L2 depth</dt>
+      <dd>The live list of standing buy orders (bids) and sell orders (asks) on an exchange. "Level 2" (L2) means you
+        see the quantity at each price level — used to measure liquidity and expected slippage.</dd>
+      <dt>Spread</dt>
+      <dd>The gap between the best buy and best sell price. Tight spread = liquid market, cheap to trade.</dd>
+      <dt>VWAP</dt>
+      <dd>Volume-Weighted Average Price — an average price where bigger trades count more. Crypto aggregators use
+        VWAP-style math across many exchanges to compute one representative price.</dd>
+      <dt>Index (price index)</dt>
+      <dd>A calculated reference price combining several exchanges under published rules (which venues, how weighted,
+        how outliers are removed). Solves the problem that no single exchange price is authoritative.</dd>
+      <dt>Perpetual futures ("perps")</dt>
+      <dd>Crypto's dominant derivative: a futures contract with no expiry date, tied to the spot price via periodic
+        funding payments. Most crypto trading volume is in perps, not spot.</dd>
+      <dt>Funding rate</dt>
+      <dd>The periodic payment between long and short holders of a perpetual future that keeps its price near spot.
+        Persistent positive funding = crowded longs — a positioning signal.</dd>
+      <dt>Open interest</dt>
+      <dd>The total value of derivative contracts currently open. Rising open interest with rising price = new money
+        entering; a classic positioning metric.</dd>
+      <dt>Market cap</dt>
+      <dd>Circulating supply × price. The headline size measure; distorted when much of the supply is locked or lost.</dd>
+      <dt>FDV — fully diluted valuation</dt>
+      <dd>Maximum possible supply × price. A big gap between FDV and market cap warns that future token unlocks may
+        dilute holders — analogous to unvested share overhang.</dd>
+      <dt>Wash trading</dt>
+      <dd>Trading with yourself (or a bot) to fake volume. Widespread on unregulated venues — the reason "adjusted"
+        volume metrics and exchange trust scores exist.</dd>
+    </dl>
+
+    <h3>Indices, institutions &amp; regulation</h3>
+    <dl class="glossary" id="g2">
+      <dt>XBX</dt>
+      <dd>The CoinDesk Bitcoin Price Index — a USD reference rate for Bitcoin computed from several liquid exchanges,
+        running since 2014. Used to value ETFs and settle OTC trades; the kind of price you can cite in a NAV.</dd>
+      <dt>CD20</dt>
+      <dd>The CoinDesk 20 — an investable index of the 20 largest liquid crypto assets (like a "crypto S&amp;P"),
+        capped weighting, recalculated every ~5 seconds. Tradeable as futures.</dd>
+      <dt>CADLI</dt>
+      <dd>CoinDesk's flagship aggregate price feed: a 24h volume-weighted average across 300+ exchanges with outlier
+        removal, covering thousands of assets. Its methodology is published as a PDF — i.e., auditable.</dd>
+      <dt>FCA</dt>
+      <dd>The UK Financial Conduct Authority. CoinDesk Data's index business is FCA-regulated as a benchmark
+        administrator — meaning its indices meet the same governance standards as traditional financial benchmarks.</dd>
+      <dt>Benchmark administrator</dt>
+      <dd>A regulated entity that publishes reference rates under rules on methodology, governance, and conflicts of
+        interest (like LIBOR's successors). Matters when a price must survive an audit.</dd>
+      <dt>NAV</dt>
+      <dd>Net Asset Value — a fund's per-share value. Crypto ETFs compute NAV against a reference index (e.g. XBX),
+        which is why regulated indices matter.</dd>
+      <dt>ETF</dt>
+      <dd>Exchange-Traded Fund. US spot Bitcoin ETFs (Jan 2024) and Ethereum ETFs (Jul 2024) let investors hold crypto
+        exposure through a normal brokerage account.</dd>
+      <dt>AUM</dt>
+      <dd>Assets Under Management. In crypto reporting, also loosely applied to TVL and stablecoin market caps.</dd>
+      <dt>OTC</dt>
+      <dd>Over-The-Counter — large trades negotiated directly between parties rather than on an exchange, typically
+        settled against a reference index price.</dd>
+      <dt>GENIUS Act</dt>
+      <dd>The US federal stablecoin law signed July 2025: stablecoin issuers must hold 100% liquid reserves
+        (cash/T-bills) and be regulated entities. The reason stablecoins are now investable payment infrastructure.</dd>
+      <dt>MiCA</dt>
+      <dd>Markets in Crypto-Assets — the EU's comprehensive crypto regulation, in force since 2024, covering issuers,
+        exchanges, and stablecoins in Europe.</dd>
+      <dt>SOC 1 / SOC 2</dt>
+      <dd>Independent audit reports on a vendor's controls (financial reporting / security &amp; availability).
+        A due-diligence checkbox when procuring data for regulated workflows.</dd>
+      <dt>SLA</dt>
+      <dd>Service Level Agreement — a contractual uptime/support guarantee (e.g. "99.9% uptime"), distinguishing
+        enterprise data products from best-effort free APIs.</dd>
+    </dl>
+
+    <h3>Crypto concepts</h3>
+    <dl class="glossary" id="g3">
+      <dt>Blockchain / block</dt>
+      <dd>A public, append-only ledger maintained by many computers. Transactions are grouped into blocks added at
+        fixed intervals (~10 min Bitcoin, ~12 s Ethereum); the block sequence is the ledger's timeline.</dd>
+      <dt>Consensus (Proof-of-Work / Proof-of-Stake)</dt>
+      <dd>How the network agrees on the next block without a central operator: PoW (Bitcoin) uses computing power
+        ("miners"); PoS (Ethereum) uses locked capital ("validators").</dd>
+      <dt>Gas</dt>
+      <dd>The fee paid for computation on Ethereum-style chains (fee = gas used × gas price). Rises with congestion —
+        a live index of demand for blockspace.</dd>
+      <dt>Wallet / address</dt>
+      <dd>An address is a public identifier (e.g. 0x28c6…1d60) that can hold and send assets; the "wallet" is the
+        software holding its private key. Addresses are pseudonymous — public but not named — and one entity usually
+        controls many.</dd>
+      <dt>Clustering / root address</dt>
+      <dd>Grouping many addresses that behavioral evidence suggests one entity controls, so activity can be measured
+        per <em>entity</em> rather than per address. The group is identified by a "root address". This is inference,
+        not proof — a clustering update can change yesterday's numbers.</dd>
+      <dt>Entity attribution / entity category</dt>
+      <dd>Labelling a cluster with a real-world name (e.g. Coinbase) and a type — exchange, DEX, hosted wallet,
+        lending, mixing, ransomware, sanctioned entity. Vendors maintain proprietary taxonomies; coverage is strong for institutions and thin for individuals.</dd>
+      <dt>Direct vs indirect exposure</dt>
+      <dd>Two ways of measuring a flow between entities. <strong>Direct</strong> = funds sent with no intermediary
+        (one hop). <strong>Indirect</strong> = the same funds traced through one or more intermediary clusters,
+        stopping at the first service reached (flows inside a service are not observable), and requiring a
+        chronologically consistent path. They are two views of one flow — <strong>never add them together</strong>.</dd>
+      <dt>Net flow (destination-centric)</dt>
+      <dd>Inflow to the destination minus outflow from it, relative to the source. Positive = the destination is a net
+        receiver. Check the sign convention before interpreting a negative number.</dd>
+      <dt>Geographic attribution</dt>
+      <dd>Assigning onchain activity to countries. Blockchains carry no location, so it is estimated — typically by
+        weighting a service's activity by its web-traffic shares per country. Treat the result as attribution, not
+        measurement, and cite the method.</dd>
+      <dt>Cross-border corridor</dt>
+      <dd>A directed country pair (e.g. US → Nigeria) treated as a unit of analysis, borrowed from remittance
+        economics. Corridor data is what turns onchain transfers into a capital-flow question.</dd>
+      <dt>UTXO</dt>
+      <dd>Unspent Transaction Output — Bitcoin's accounting model. There are no account balances; a wallet's balance
+        is the sum of unspent outputs it can spend, and wallets rotate addresses constantly.</dd>
+      <dt>Smart contract</dt>
+      <dd>A program deployed on a blockchain that executes automatically — the building block of tokens and DeFi.</dd>
+      <dt>ERC-20</dt>
+      <dd>The standard interface for fungible tokens on Ethereum. USDC, UNI, and thousands of others are ERC-20
+        tokens; the standard is why any wallet or exchange can handle any of them.</dd>
+      <dt>DeFi</dt>
+      <dd>Decentralized Finance — financial services (trading, lending, derivatives) implemented as smart contracts
+        rather than companies.</dd>
+      <dt>TVL</dt>
+      <dd>Total Value Locked — the dollar value of assets deposited in a protocol or chain. DeFi's standard size
+        metric, akin to AUM but sensitive to token-price moves.</dd>
+      <dt>CEX / DEX</dt>
+      <dd>Centralized exchange (Coinbase, Binance): a company holding customer assets, running an order book.
+        Decentralized exchange (Uniswap): non-custodial smart contracts, usually AMM-based.</dd>
+      <dt>AMM / liquidity pool</dt>
+      <dd>Automated Market Maker — a DEX prices trades against a pool of deposited token pairs using a formula
+        (e.g. x·y=k) instead of matching buyers with sellers. Depositors earn fees.</dd>
+      <dt>Stablecoin / peg</dt>
+      <dd>A token designed to stay worth exactly one unit of fiat (USDT, USDC ≈ $1.00), backed by cash and Treasuries.
+        The "peg" is that $1.00 target — deviations are risk events.</dd>
+      <dt>L1 / L2</dt>
+      <dd>Layer 1 = a base blockchain (Bitcoin, Ethereum, Solana). Layer 2 = a network (Arbitrum, Base) that batches
+        transactions and settles them to an L1 for lower cost.</dd>
+      <dt>Staking</dt>
+      <dd>Locking a PoS chain's native token to help validate the network in exchange for yield (~3% on ETH) —
+        the closest thing to a native risk-free rate in crypto.</dd>
+      <dt>Oracle</dt>
+      <dd>A service (e.g. Chainlink) that feeds external data such as prices into smart contracts. A critical
+        dependency and a major exploit vector when manipulated.</dd>
+      <dt>Bridge / wrapped asset</dt>
+      <dd>Infrastructure that moves assets between chains, usually by locking the original and minting a "wrapped"
+        copy (WBTC = Bitcoin usable on Ethereum). Historically the most-hacked component in crypto.</dd>
+      <dt>NFT</dt>
+      <dd>Non-Fungible Token — a token representing one unique item rather than an interchangeable unit.</dd>
+      <dt>Onchain / offchain</dt>
+      <dd>Onchain: recorded on the public ledger, fully auditable. Offchain: outside it — notably everything inside a
+        centralized exchange. A deposit to Binance is onchain; the trades after it are not.</dd>
+      <dt>RWA tokenization</dt>
+      <dd>Issuing blockchain tokens that represent traditional assets — Treasuries, money-market funds, credit —
+        enabling 24/7 transfer and onchain collateral use (e.g. BlackRock's BUIDL fund).</dd>
+      <dt>Whale</dt>
+      <dd>Informal term for a very large holder whose transactions can move markets — trackable onchain via balance
+        and transfer data.</dd>
+    </dl>
+
+    <h3>Data access &amp; delivery</h3>
+    <dl class="glossary" id="g4">
+      <dt>REST API</dt>
+      <dd>The standard way to request data over the web: you call a URL (an "endpoint") and get structured data back.
+        "GET /coins/markets" in this catalog is a REST call.</dd>
+      <dt>WebSocket</dt>
+      <dd>A persistent connection where the server pushes updates to you in real time (each trade, each index tick) —
+        used when polling a REST API is too slow.</dd>
+      <dt>JSON</dt>
+      <dd>The text format APIs return data in — nested labels and values in braces. All sample responses in this
+        catalog are JSON.</dd>
+      <dt>API key / rate limit</dt>
+      <dd>The credential identifying your subscription, and the cap on how many calls per minute/month it allows.
+        Both appear in every source's "Access" section here.</dd>
+      <dt>SQL</dt>
+      <dd>The standard database query language. Allium exposes blockchain data as SQL tables
+        (e.g. <code class="inline">ethereum.dex.trades</code>), so analysts query chains like any warehouse.</dd>
+      <dt>Data warehouse / datashare</dt>
+      <dd>Cloud databases (Snowflake, BigQuery, Databricks) where vendors can deliver their tables directly into your
+        company's environment — no API integration needed.</dd>
+      <dt>Streaming (Kafka / Pub/Sub)</dt>
+      <dd>Message-queue technology for consuming events continuously (every new block, transfer, trade) instead of
+        requesting snapshots — how Allium's Datastreams deliver ~1–3 s latency.</dd>
+    </dl>
+
+    <p style="font-size:0.82rem; color:var(--ink-faint); margin-top:18px">Crypto-fundamentals terms are also explained
+      in context in the <a href="learn.html">Learning centre</a>. Missing a term? Flag it via
+      <a href="about.html">About</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">Crypto Data Catalog · <a href="index.html">Home</a> · <a href="datasets.html">Dataset index</a></div>
+</footer>
+
+<script>
+function filterGlossary() {
+  var q = document.getElementById("g-search").value.trim().toLowerCase();
+  var shown = 0, total = 0;
+  document.querySelectorAll("dl.glossary dt").forEach(function (dt) {
+    var dd = dt.nextElementSibling;
+    var hit = !q || (dt.textContent + " " + dd.textContent).toLowerCase().indexOf(q) !== -1;
+    dt.style.display = hit ? "" : "none";
+    dd.style.display = hit ? "" : "none";
+    total++; if (hit) shown++;
+  });
+  document.querySelectorAll("main h3").forEach(function (h) {
+    var dl = h.nextElementSibling;
+    if (dl && dl.classList.contains("glossary")) {
+      var any = Array.prototype.some.call(dl.querySelectorAll("dt"), function (dt) { return dt.style.display !== "none"; });
+      h.style.display = any ? "" : "none";
+    }
+  });
+  document.getElementById("g-count").textContent = shown + " of " + total + " terms";
+}
+filterGlossary();
+</script>
+
+</body>
+</html>
